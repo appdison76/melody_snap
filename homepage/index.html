@@ -71,8 +71,11 @@ li b{color:var(--red)}
 .film::before{content:"";position:absolute;left:50%;top:62%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff;box-shadow:0 6px 20px #0007}
 .film::after{content:"";position:absolute;left:50%;top:62%;margin:-11px 0 0 -6px;border:solid #0000;border-width:11px 0 11px 18px;border-left-color:var(--red)}
 .film:hover::before{background:var(--gold)}
+.row.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.two .ph,.two .film{width:100%;aspect-ratio:1/1.8}.two .ph{border-radius:28px}.two .ph img{height:100%;object-fit:cover;object-position:top;border-radius:20px}.two .film{border-radius:28px}
 .more{margin-top:14px;font-size:15px;color:var(--sub)}
-.film:not([data-tall])::before{left:calc(100% - 46px);top:calc(100% - 46px)}.film:not([data-tall])::after{left:calc(100% - 46px);top:calc(100% - 46px)}
+.two .film::before,.film:not([data-tall])::before{left:calc(100% - 46px);top:calc(100% - 46px)}.two .film::after,.film:not([data-tall])::after{left:calc(100% - 46px);top:calc(100% - 46px)}
 .law .film::after{border-left-color:var(--navy)}
 dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto;overflow:visible}
 dialog::backdrop{background:#000c}
@@ -113,8 +116,9 @@ footer .in>:last-child{margin-left:auto}
 @media(max-width:760px){
  h1{font-size:clamp(28px,9vw,46px)}
  .films{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.films .film:first-child{grid-column:1/-1}.films .film+.film::before{width:44px;height:44px;margin:-22px}.films .film+.film::after{margin:-8px 0 0 -4px;border-width:8px 0 8px 13px}
+ .two .film::before{width:44px;height:44px;margin:-22px;left:calc(100% - 32px);top:calc(100% - 38px)}.two .film::after{margin:-8px 0 0 -4px;border-width:8px 0 8px 13px;left:calc(100% - 32px);top:calc(100% - 38px)}
  .duo{width:min(76%,290px)}.duo .ph{width:100%}.pea{left:-40px;bottom:-50px;width:92px}
- .top,.row,.dark .row,.ask .in{grid-template-columns:minmax(0,1fr)}
+ .top,.row,.row.even,.dark .row,.ask .in{grid-template-columns:minmax(0,1fr)}
  .top{padding-top:20px;gap:12px}
  .stage{height:clamp(330px,88vw,540px)}
  .stage .ph{border-width:5px;border-radius:26px}.stage .ph img{border-radius:20px}
@@ -184,7 +188,7 @@ footer .in>:last-child{margin-left:auto}
   <div class="get"><a href="https://melodysnap-app.mediacommercelab.com/web-app/">웹에서 바로 쓰기</a><a href="https://play.google.com/store/apps/details?id=com.appdison76.app">안드로이드 앱</a><a href="https://melodysnap-app.mediacommercelab.com/web-app/install-page/">PRO 버전 받기</a></div>
  </div>
 </div></section>
-<section class="app" id="stock"><div class="in row">
+<section class="app" id="stock"><div class="in row even">
  <div>
   <div class="name"><img src="img/stock-icon.webp" width="192" height="192" alt="">주식계산기</div>
   <h2>물타기 평단가와 수익률을 바로 계산합니다</h2>
@@ -198,7 +202,13 @@ footer .in>:last-child{margin-left:auto}
   <div class="get"><a href="https://play.google.com/store/apps/details?id=com.neovisioning.stockcalc">안드로이드 앱</a></div>
   <p class="note">계산 결과는 참고용이며 실제 체결가, 세금, 수수료와 다를 수 있습니다.</p>
  </div>
- <div class="ph"><img src="img/stock-home.webp" width="640" height="1138" alt="주식계산기 메뉴 화면"></div>
+ <div>
+  <div class="two">
+   <div class="ph"><img src="img/stock-home.webp" width="640" height="1138" alt="주식계산기 메뉴 화면"></div>
+   <a class="film" href="https://www.youtube.com/shorts/2dWbo-inKsE" data-v="2dWbo-inKsE" data-tall aria-label="60% 올라야 본전이라고? 물타기 전에 이것부터 영상 재생"><img src="img/short-stock.webp" width="480" height="853" loading="lazy" alt=""></a>
+  </div>
+  <p class="more">영상 속 앱 화면과 목표 평단 계산은 곧 나올 업데이트입니다. 등장인물은 AI로 만든 가상 인물입니다. <a href="https://www.youtube.com/@stockcalc-kr">유튜브 채널</a></p>
+ </div>
 </div></section>
 <section class="app law" id="law"><div class="in">
  <div class="name"><img src="img/law-icon.svg" width="64" height="64" alt="">로우마스터</div>
