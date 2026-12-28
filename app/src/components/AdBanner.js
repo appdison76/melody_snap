@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     minHeight: 180,
-    backgroundColor: '#fff',
+    backgroundColor: 'transparent',
     paddingVertical: 10,
     paddingHorizontal: 16,
     alignItems: 'center',
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     minHeight: 50,
-    backgroundColor: '#fff',
+    backgroundColor: 'transparent',
     paddingVertical: 0,
     paddingHorizontal: 0,
     overflow: 'visible',
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   admobWrapper: {
     width: 320,
     height: 50,
-    backgroundColor: '#fff',
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'visible',
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0,
   },
   admobBannerStyle: {
-    backgroundColor: '#fff',
+    backgroundColor: 'transparent',
     width: 320,
     height: 50,
     alignSelf: 'center',

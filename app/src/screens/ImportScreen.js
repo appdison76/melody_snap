@@ -8,18 +8,17 @@ import {
   ActivityIndicator,
   Image,
   Platform,
-  StatusBar,
   Linking,
   Alert,
   AppState,
   FlatList,
   Animated,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
-import LanguageSelector from '../components/LanguageSelector';
+import { C } from '../theme';
+import { Screen, AppHeader, IconButton, PillButton, GlowRing } from '../components/ui';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../locales/translations';
 import { addFavorite, removeFavorite, getFavorites, initDatabase } from '../services/database';
@@ -376,19 +375,11 @@ export default function ImportScreen({ navigation, route }) {
           <Image source={{ uri: item.thumbnail }} style={styles.videoThumbnail} resizeMode="cover" />
         ) : (
           <View style={[styles.videoThumbnail, styles.videoThumbnailPlaceholder]}>
-            <Ionicons name="videocam" size={48} color="#999" />
+            <Ionicons name="videocam" size={48} color={C.sub} />
           </View>
         )}
+        <IconButton icon="close" size={20} color="#fff" label={t.close} style={styles.removeResultButton} onPress={() => handleRemoveResult(item)} />
         <View style={styles.videoContent}>
-          <TouchableOpacity
-            style={styles.removeResultButton}
-            onPress={(e) => {
-              e.stopPropagation();
-              handleRemoveResult(item);
-            }}
-          >
-            <Ionicons name="close-circle" size={24} color="#999" />
-          </TouchableOpacity>
           <Text style={styles.videoTitle} numberOfLines={2}>
             {item.title || 'Video'}
           </Text>
@@ -398,40 +389,16 @@ export default function ImportScreen({ navigation, route }) {
             </Text>
           )}
           <View style={styles.buttonContainer}>
-            <TouchableOpacity
-              style={styles.favoriteButton}
-              onPress={(e) => {
-                e.stopPropagation();
-                handleAddFavorite(item);
-              }}
-            >
-              <Ionicons
-                name={isFav ? 'star' : 'star-outline'}
-                size={18}
-                color={isFav ? '#FFD700' : '#999'}
-              />
-              <Text style={styles.buttonText}>{t.addToFavorites}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.playButton}
-              onPress={(e) => {
-                e.stopPropagation();
-                openVideoInYoutubeApp(item);
-              }}
-            >
-              <Ionicons name="play-circle" size={18} color="#fff" />
-              <Text style={styles.playButtonText}>{t.play}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.detailsButton}
-              onPress={(e) => {
-                e.stopPropagation();
-                handleViewDetails(item);
-              }}
-            >
-              <Ionicons name="open-outline" size={18} color="#fff" />
-              <Text style={styles.detailsButtonText}>{t.viewDetails}</Text>
-            </TouchableOpacity>
+            <PillButton small primary icon="play" title={t.play} style={styles.flex1} onPress={() => openVideoInYoutubeApp(item)} />
+            <PillButton small icon="open-outline" title={t.viewDetails} style={styles.flex1} onPress={() => handleViewDetails(item)} />
+            <PillButton
+              small
+              icon={isFav ? 'star' : 'star-outline'}
+              iconColor={isFav ? C.accent : undefined}
+              title={isFav ? t.importFavoritedShort : t.addToFavorites}
+              style={styles.flex1}
+              onPress={() => handleAddFavorite(item)}
+            />
           </View>
         </View>
       </TouchableOpacity>
@@ -441,21 +408,24 @@ export default function ImportScreen({ navigation, route }) {
   const listEmpty = (
     <View style={styles.emptyStateWrapper}>
       <View style={styles.emptyStateHeader}>
-        <TouchableOpacity onPress={openVideoApp} activeOpacity={0.7}>
-          <Animated.View style={[styles.videoIconButton, { transform: [{ scale: pulseAnim }] }]}>
-            <Text style={styles.emptyIcon}>📺</Text>
-            <Text style={styles.iconHintText}>{t.getVideoHint}</Text>
+        <TouchableOpacity onPress={openVideoApp} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={t.importOpensYoutube}>
+          <Animated.View style={{ transform: [{ scale: pulseAnim }] }}>
+            <GlowRing size={188} border={4}>
+              <Ionicons name="logo-youtube" size={62} color="#fff" />
+              <Text style={styles.ringText} numberOfLines={1} adjustsFontSizeToFit>{t.getVideoHint}</Text>
+            </GlowRing>
           </Animated.View>
         </TouchableOpacity>
-        <View style={styles.emptyRow}>
-          <Text style={styles.emptyText}>{t.shareFromVideoApp}</Text>
-          <Ionicons name="arrow-redo-outline" size={18} color="#333" style={styles.emptyRowIcon} />
+        <Text style={styles.emptyText}>{t.importOpensYoutube}</Text>
+      </View>
+      <View style={styles.steps}>
+        <View style={[styles.step, styles.stepLine]}>
+          <Ionicons name="arrow-redo-outline" size={20} color={C.accent} />
+          <Text style={styles.stepText}>{t.importShareStep}</Text>
         </View>
-        <TouchableOpacity onPress={handlePasteFromClipboard} activeOpacity={0.7}>
-          <View style={styles.emptyRow}>
-            <Text style={styles.emptySubText}>{t.importTapToPasteHint || t.orCopyVideoUrl}</Text>
-            <Ionicons name="copy-outline" size={16} color="#666" style={styles.emptyRowIconSm} />
-          </View>
+        <TouchableOpacity style={styles.step} onPress={handlePasteFromClipboard} activeOpacity={0.7} accessibilityRole="button">
+          <Ionicons name="copy-outline" size={20} color={C.accent} />
+          <Text style={styles.stepText}>{t.importPasteStep}</Text>
         </TouchableOpacity>
       </View>
       <View style={styles.emptyStateSpacer} />
@@ -464,44 +434,24 @@ export default function ImportScreen({ navigation, route }) {
   );
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF0000" />
-      <SafeAreaView edges={['top']} style={styles.safeArea}>
-        <View style={styles.header}>
-          <TouchableOpacity
-            style={styles.logoContainer}
-            onPress={() => navigation.navigate('MusicRecognition')}
-            activeOpacity={0.7}
-          >
-            <Image
-              source={require('../../assets/icon.png')}
-              style={styles.logoImage}
-              resizeMode="cover"
-            />
-          </TouchableOpacity>
-          <View style={styles.headerTitleContainer}>
-            <Text style={styles.headerTitle}>{t.appTitle}</Text>
-          </View>
-          <LanguageSelector />
-        </View>
-      </SafeAreaView>
+    <Screen>
+      <AppHeader title={t.appTitle} onLogoPress={() => navigation.navigate('MusicRecognition')} />
 
       <View style={styles.searchSection}>
-        <View style={styles.inputContainer}>
+        <View style={styles.field}>
           <TouchableOpacity
             onPress={handlePasteFromClipboard}
-            hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
-            style={styles.linkIconButton}
+            hitSlop={{ top: 14, bottom: 14, left: 14, right: 8 }}
             accessibilityRole="button"
             accessibilityLabel={t.importLinkIconPasteHint || t.importTapToPasteHint || '클립보드에서 URL 붙여넣기'}
           >
-            <Ionicons name="link" size={20} color="#999" />
+            <Ionicons name="link" size={20} color={C.sub} />
           </TouchableOpacity>
           <TextInput
             ref={textInputRef}
-            style={styles.searchInput}
+            style={styles.fieldInput}
             placeholder={t.videoUrlPlaceholder}
-            placeholderTextColor="#999"
+            placeholderTextColor={C.sub}
             value={query}
             onChangeText={setQuery}
             onSubmitEditing={handleSearch}
@@ -522,20 +472,16 @@ export default function ImportScreen({ navigation, route }) {
             }}
           />
           {query.length > 0 && (
-            <TouchableOpacity style={styles.clearButton} onPress={clearAll}>
-              <Ionicons name="close-circle" size={20} color="#999" />
-            </TouchableOpacity>
+            <IconButton icon="close" size={20} color={C.sub} label={t.importClearUrlA11y} onPress={clearAll} />
           )}
         </View>
-        <TouchableOpacity style={styles.searchButton} onPress={handleSearch} disabled={loading}>
-          <Text style={styles.searchButtonText}>{t.getVideo}</Text>
-        </TouchableOpacity>
+        <PillButton primary title={t.getVideo} onPress={handleSearch} disabled={loading} style={{ marginTop: 10 }} />
       </View>
 
       <View style={styles.resultsContainer}>
         {loading ? (
           <View style={styles.centerContainer}>
-            <ActivityIndicator size="large" color="#FF0000" />
+            <ActivityIndicator size="large" color={C.accent} />
             <Text style={styles.loadingText}>{t.loadingVideoInfo}</Text>
           </View>
         ) : (
@@ -545,299 +491,43 @@ export default function ImportScreen({ navigation, route }) {
             keyExtractor={(item, index) => `import-${item.id || index}`}
             removeClippedSubviews={false}
             ListEmptyComponent={listEmpty}
-            ListFooterComponent={results.length > 0 ? <InlineNativeAd style={{ marginTop: 20 }} /> : null}
+            ListHeaderComponent={results.length > 0 ? <Text style={styles.sectionTitle}>{t.importSectionTitle}</Text> : null}
+            ListFooterComponent={results.length > 0 ? <InlineNativeAd flushHorizontal style={{ marginTop: 4 }} /> : null}
             contentContainerStyle={results.length === 0 ? styles.listContentEmpty : styles.listContent}
           />
         )}
       </View>
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  safeArea: {
-    backgroundColor: '#FF0000',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: '#FF0000',
-    borderBottomWidth: 1,
-    borderBottomColor: '#cc0000',
-  },
-  logoContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 8,
-    overflow: 'hidden',
-    marginRight: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  logoImage: {
-    width: 44,
-    height: 44,
-    resizeMode: 'cover',
-  },
-  headerTitleContainer: {
-    flex: 1,
-  },
-  headerTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#fff',
-  },
-  searchSection: {
-    flexDirection: 'row',
-    padding: 16,
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
-    alignItems: 'center',
-  },
-  inputContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#ddd',
-    marginRight: 8,
-    paddingHorizontal: 12,
-    minHeight: 48,
-  },
-  linkIconButton: {
-    marginRight: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 4,
-  },
-  searchInput: {
-    flex: 1,
-    minHeight: 48,
-    maxHeight: 48,
-    fontSize: 14,
-    includeFontPadding: false,
-    textAlignVertical: 'center',
-    paddingVertical: 0,
-    color: '#333',
-  },
-  clearButton: {
-    marginLeft: 8,
-    padding: 4,
-  },
-  searchButton: {
-    height: 48,
-    paddingHorizontal: 24,
-    backgroundColor: '#FF0000',
-    borderRadius: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  searchButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  resultsContainer: {
-    flex: 1,
-  },
-  centerContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 40,
-    paddingVertical: 40,
-  },
+  flex1: { flex: 1 },
+  searchSection: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 8 },
+  field: { flexDirection: 'row', alignItems: 'center', height: 54, paddingLeft: 14, paddingRight: 5, borderWidth: 1, borderColor: C.line, borderRadius: 16, backgroundColor: C.card },
+  fieldInput: { flex: 1, fontSize: 16, color: C.text, paddingVertical: 0, paddingHorizontal: 10 },
+  resultsContainer: { flex: 1 },
+  centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 },
+  loadingText: { marginTop: 16, fontSize: 16, color: C.sub },
   /** 결과 없을 때: 안내는 위쪽, 네이티브 광고는 아래쪽 (검색 빈 화면과 동일 패턴) */
-  emptyStateWrapper: {
-    flex: 1,
-    width: '100%',
-    minHeight: 360,
-  },
-  emptyStateHeader: {
-    alignItems: 'center',
-    paddingTop: 28,
-    paddingHorizontal: 40,
-  },
-  emptyStateSpacer: {
-    flex: 1,
-    minHeight: 12,
-  },
-  loadingText: {
-    marginTop: 16,
-    fontSize: 16,
-    color: '#666',
-  },
-  emptyIcon: {
-    fontSize: 72,
-    marginBottom: 0,
-    textAlign: 'center',
-  },
-  videoIconButton: {
-    padding: 24,
-    borderRadius: 28,
-    backgroundColor: '#fff',
-    marginBottom: 20,
-    borderWidth: 3,
-    borderColor: '#FF0000',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#FF0000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.25,
-    shadowRadius: 12,
-    elevation: 10,
-    minWidth: 160,
-    maxWidth: 200,
-  },
-  iconHintText: {
-    fontSize: 16,
-    color: '#FF0000',
-    fontWeight: '700',
-    marginTop: 10,
-    textAlign: 'center',
-    letterSpacing: 0.3,
-    textTransform: 'uppercase',
-  },
-  emptyText: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#333',
-    textAlign: 'center',
-    marginBottom: 12,
-    marginTop: 8,
-    lineHeight: 24,
-  },
-  emptySubText: {
-    color: '#666',
-    fontSize: 14,
-    textAlign: 'center',
-    paddingHorizontal: 20,
-    lineHeight: 20,
-    fontWeight: '400',
-  },
-  emptyRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emptyRowIcon: {
-    marginLeft: 6,
-  },
-  emptyRowIconSm: {
-    marginLeft: 6,
-  },
-  listContent: {
-    padding: 16,
-  },
-  listContentEmpty: {
-    flexGrow: 1,
-  },
-  videoItem: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
-    marginBottom: 16,
-    marginHorizontal: 16,
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  videoThumbnail: {
-    width: '100%',
-    height: 200,
-    backgroundColor: '#ddd',
-  },
-  videoThumbnailPlaceholder: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  videoContent: {
-    padding: 16,
-    position: 'relative',
-  },
-  removeResultButton: {
-    position: 'absolute',
-    top: 16,
-    right: 16,
-    zIndex: 10,
-    padding: 4,
-  },
-  videoTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 8,
-    lineHeight: 22,
-    paddingRight: 32,
-  },
-  videoChannel: {
-    fontSize: 14,
-    color: '#666',
-    marginBottom: 12,
-  },
-  buttonContainer: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  favoriteButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FFE5E5',
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    gap: 6,
-  },
-  /* MusicRecognitionScreen과 동일: 재생 #2196F3, 자세히 #FF0000 */
-  playButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#2196F3',
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    gap: 6,
-  },
-  playButtonText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  detailsButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FF0000',
-    paddingVertical: 12,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    gap: 6,
-  },
-  detailsButtonText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  buttonText: {
-    color: '#333',
-    fontSize: 14,
-    fontWeight: '600',
-  },
+  emptyStateWrapper: { flex: 1, width: '100%', paddingHorizontal: 20, paddingBottom: 16 },
+  emptyStateHeader: { alignItems: 'center', paddingTop: 30 },
+  emptyStateSpacer: { flex: 1, minHeight: 16 },
+  ringText: { marginTop: 6, paddingHorizontal: 14, fontSize: 17, fontWeight: '700', color: C.text },
+  emptyText: { fontSize: 20, fontWeight: '700', color: C.text, textAlign: 'center', marginTop: 28 },
+  steps: { marginTop: 18, paddingHorizontal: 16, borderWidth: 1, borderColor: C.line, borderRadius: 18, backgroundColor: C.card },
+  step: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 8 },
+  stepLine: { borderBottomWidth: 1, borderBottomColor: C.line },
+  stepText: { flex: 1, fontSize: 14, lineHeight: 20, color: C.text },
+  listContent: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 20 },
+  listContentEmpty: { flexGrow: 1 },
+  sectionTitle: { fontSize: 17, fontWeight: '700', color: C.text, marginBottom: 12 },
+  videoItem: { marginBottom: 16, borderWidth: 1, borderColor: C.line, borderRadius: 20, backgroundColor: C.card, overflow: 'hidden' },
+  videoThumbnail: { width: '100%', aspectRatio: 16 / 9, backgroundColor: C.cardAlt },
+  videoThumbnailPlaceholder: { justifyContent: 'center', alignItems: 'center' },
+  removeResultButton: { position: 'absolute', top: 8, right: 8, borderRadius: 22, backgroundColor: 'rgba(9,9,17,0.8)' },
+  videoContent: { padding: 16 },
+  videoTitle: { fontSize: 16, lineHeight: 22, fontWeight: '600', color: C.text },
+  videoChannel: { fontSize: 13, color: C.sub, marginTop: 2 },
+  buttonContainer: { flexDirection: 'row', gap: 8, marginTop: 14 },
 });

@@ -7,6 +7,7 @@ import {
   NativeAsset,
   NativeAssetType,
 } from 'react-native-google-mobile-ads';
+import { C } from '../theme';
 
 /** AdMob 네이티브 광고 — 가져오기 목록 푸터, 음악 찾기 인식 직후 등 */
 const NATIVE_AD_UNIT_ID = 'ca-app-pub-2041836899811349/4052796815';
@@ -116,12 +117,12 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     alignSelf: 'stretch',
-    backgroundColor: '#fff',
-    borderRadius: 12,
+    backgroundColor: C.card,
+    borderRadius: 16,
     overflow: 'hidden',
     padding: 16,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: '#e8e8e8',
+    borderColor: C.line,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -130,7 +131,7 @@ const styles = StyleSheet.create({
   },
   adLabel: {
     fontSize: 11,
-    color: '#888',
+    color: C.sub,
     marginBottom: 8,
   },
   topRow: {
@@ -142,7 +143,7 @@ const styles = StyleSheet.create({
     height: 40,
     borderRadius: 8,
     marginRight: 10,
-    backgroundColor: '#eee',
+    backgroundColor: C.line,
   },
   textColumn: {
     flex: 1,
@@ -151,12 +152,12 @@ const styles = StyleSheet.create({
   headline: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#111',
+    color: C.text,
     marginBottom: 4,
   },
   body: {
     fontSize: 13,
-    color: '#444',
+    color: C.sub,
     lineHeight: 18,
   },
   media: {
@@ -165,7 +166,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     minHeight: 180,
     maxHeight: 240,
-    backgroundColor: '#eaeaea',
+    backgroundColor: C.cardAlt,
     borderRadius: 8,
   },
   cta: {
@@ -174,10 +175,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#fff',
-    backgroundColor: '#FF0000',
+    backgroundColor: C.fill,
     paddingVertical: 8,
     paddingHorizontal: 14,
-    borderRadius: 6,
+    borderRadius: 18,
     overflow: 'hidden',
   },
 });

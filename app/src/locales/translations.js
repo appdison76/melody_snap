@@ -1,5 +1,16 @@
 export const translations = {
   ko: {
+    // 보라색 디자인에서 새로 쓰는 문구
+    findSongTitle: '눌러서 노래 찾기',
+    findSongHint: '주변에서 나오는 음악을 들려주세요',
+    stopListening: '중지',
+    findAgain: '다시 찾기',
+    otherVideos: '다른 영상',
+    importOpensYoutube: '누르면 유튜브가 열려요',
+    importShareStep: '영상에서 공유를 누르고 Melody Snap 선택',
+    importPasteStep: '복사한 유튜브 링크 붙여넣기',
+    selectLanguage: '언어 선택',
+
     // 공통
     appTitle: 'Melody Snap',
     error: '오류',
@@ -211,6 +222,17 @@ export const translations = {
     emptyListHint: '새로 만들기를 눌러 추가하세요',
   },
   en: {
+    // 보라색 디자인에서 새로 쓰는 문구
+    findSongTitle: 'Tap to find a song',
+    findSongHint: 'Play the music around you',
+    stopListening: 'Stop',
+    findAgain: 'Find again',
+    otherVideos: 'Other videos',
+    importOpensYoutube: 'Tap to open YouTube',
+    importShareStep: 'Tap Share on a video, then choose Melody Snap',
+    importPasteStep: 'Paste a copied YouTube link',
+    selectLanguage: 'Select language',
+
     // Common
     appTitle: 'Melody Snap',
     error: 'Error',
@@ -423,6 +445,17 @@ export const translations = {
     emptyListHint: 'Press create new to add',
   },
   ja: {
+    // 보라색 디자인에서 새로 쓰는 문구
+    findSongTitle: 'タップして曲を探す',
+    findSongHint: '周りで流れている音楽を聴かせてください',
+    stopListening: '停止',
+    findAgain: 'もう一度探す',
+    otherVideos: 'ほかの動画',
+    importOpensYoutube: 'タップするとYouTubeが開きます',
+    importShareStep: '動画の共有からMelody Snapを選択',
+    importPasteStep: 'コピーしたYouTubeリンクを貼り付け',
+    selectLanguage: '言語を選択',
+
     // 共通
     appTitle: 'Melody Snap',
     error: 'エラー',
@@ -635,6 +668,17 @@ export const translations = {
     emptyListHint: '新規作成を押して追加してください',
   },
   zh: {
+    // 보라색 디자인에서 새로 쓰는 문구
+    findSongTitle: '点击查找歌曲',
+    findSongHint: '请播放周围的音乐',
+    stopListening: '停止',
+    findAgain: '重新查找',
+    otherVideos: '其他视频',
+    importOpensYoutube: '点击打开 YouTube',
+    importShareStep: '在视频中点分享并选择 Melody Snap',
+    importPasteStep: '粘贴已复制的 YouTube 链接',
+    selectLanguage: '选择语言',
+
     // 通用
     appTitle: 'Melody Snap',
     error: '错误',

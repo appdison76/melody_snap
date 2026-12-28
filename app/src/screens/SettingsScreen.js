@@ -7,14 +7,14 @@ import {
   ScrollView,
   Modal,
   useWindowDimensions,
-StatusBar,
     Alert,
   ActivityIndicator,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useLanguage } from '../contexts/LanguageContext';
-import LanguageSelector from '../components/LanguageSelector';
+import { C } from '../theme';
+import { Screen, AppHeader, PillButton } from '../components/ui';
 import { translations } from '../locales/translations';
 import InlineNativeAd from '../components/InlineNativeAd';
 import { exportData, pickAndImport } from '../services/exportImportService';
@@ -96,23 +96,8 @@ export default function SettingsScreen({ navigation }) {
   };
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#FF0000" />
-      <SafeAreaView edges={['top']} style={styles.safeArea}>
-        <View style={styles.header}>
-          <TouchableOpacity
-            style={styles.headerBackButton}
-            onPress={() => navigation?.goBack()}
-            activeOpacity={0.7}
-          >
-            <Ionicons name="chevron-back" size={28} color="#fff" />
-          </TouchableOpacity>
-          <View style={styles.headerTitleContainer}>
-            <Text style={styles.headerTitle}>{t.settingsTitle ?? '설정'}</Text>
-          </View>
-          <LanguageSelector />
-        </View>
-      </SafeAreaView>
+    <Screen>
+      <AppHeader title={t.settingsTitle ?? '설정'} onBack={() => navigation?.goBack()} />
       <ScrollView style={styles.content}>
         <TouchableOpacity
           style={styles.menuRow}
@@ -120,9 +105,9 @@ export default function SettingsScreen({ navigation }) {
           disabled={exportImportLoading}
           activeOpacity={0.7}
         >
-          <Ionicons name="cloud-upload-outline" size={22} color="#333" />
+          <Ionicons name="cloud-upload-outline" size={22} color={C.accent} />
           <Text style={styles.menuLabel}>{t.exportData ?? '데이터 내보내기'}</Text>
-          {exportImportLoading ? <ActivityIndicator size="small" color="#999" /> : <Ionicons name="chevron-forward" size={20} color="#999" />}
+          {exportImportLoading ? <ActivityIndicator size="small" color={C.sub} /> : <Ionicons name="chevron-forward" size={20} color={C.sub} />}
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.menuRow}
@@ -130,18 +115,18 @@ export default function SettingsScreen({ navigation }) {
           disabled={exportImportLoading}
           activeOpacity={0.7}
         >
-          <Ionicons name="download-outline" size={22} color="#333" />
+          <Ionicons name="download-outline" size={22} color={C.accent} />
           <Text style={styles.menuLabel}>{t.importData ?? '데이터 가져오기'}</Text>
-          <Ionicons name="chevron-forward" size={20} color="#999" />
+          <Ionicons name="chevron-forward" size={20} color={C.sub} />
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.menuRow}
           onPress={() => setIsPrivacyModalVisible(true)}
           activeOpacity={0.7}
         >
-          <Ionicons name="document-text-outline" size={22} color="#333" />
+          <Ionicons name="document-text-outline" size={22} color={C.accent} />
           <Text style={styles.menuLabel}>{t.privacyPolicy ?? '개인정보처리방침'}</Text>
-          <Ionicons name="chevron-forward" size={20} color="#999" />
+          <Ionicons name="chevron-forward" size={20} color={C.sub} />
         </TouchableOpacity>
       </ScrollView>
       <View
@@ -187,141 +172,28 @@ export default function SettingsScreen({ navigation }) {
                 <Text style={styles.privacyText}>{t.privacyTextContact ?? '서비스 관련 문의는 앱 스토어 또는 개발자에게 연락 주시기 바랍니다.'}</Text>
               </View>
             </ScrollView>
-            <TouchableOpacity
-              style={styles.modalCloseButton}
-              onPress={() => setIsPrivacyModalVisible(false)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.modalCloseButtonText}>{t.close ?? '닫기'}</Text>
-            </TouchableOpacity>
+            <PillButton primary title={t.close ?? '닫기'} style={styles.modalCloseButton} onPress={() => setIsPrivacyModalVisible(false)} />
           </View>
         </View>
       </Modal>
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  safeArea: {
-    backgroundColor: '#FF0000',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: '#FF0000',
-    borderBottomWidth: 1,
-    borderBottomColor: '#cc0000',
-  },
-  headerBackButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginLeft: -8,
-  },
-  headerTitleContainer: {
-    flex: 1,
-  },
-  headerTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#fff',
-  },
-  content: {
-    flex: 1,
-    paddingTop: 8,
-  },
-  menuRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    backgroundColor: '#fff',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#eee',
-  },
-  menuLabel: {
-    flex: 1,
-    marginLeft: 12,
-    fontSize: 16,
-    color: '#333',
-  },
-  bottomNativeAdWrap: {
-    backgroundColor: '#fff',
-    alignSelf: 'stretch',
-  },
-  // 개인정보처리방침 모달
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  modalCard: {
-    backgroundColor: '#fff',
-    borderRadius: 16,
-    width: '100%',
-    maxWidth: 500,
-    minHeight: 320,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  modalHeader: {
-    padding: 20,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#eee',
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
-    textAlign: 'center',
-  },
-  modalContent: {
-    flex: 1,
-    minHeight: 180,
-  },
-  modalContentContainer: {
-    padding: 20,
-    paddingBottom: 28,
-  },
-  privacySection: {
-    marginBottom: 24,
-  },
-  privacySectionTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#1976D2',
-    marginBottom: 8,
-  },
-  privacyText: {
-    fontSize: 14,
-    color: '#555',
-    lineHeight: 22,
-    flexShrink: 0,
-  },
-  modalCloseButton: {
-    backgroundColor: '#1976D2',
-    borderRadius: 12,
-    paddingVertical: 14,
-    margin: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  modalCloseButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
+  content: { flex: 1, paddingTop: 8 },
+  menuRow: { flexDirection: 'row', alignItems: 'center', minHeight: 60, marginHorizontal: 20, marginBottom: 10, paddingHorizontal: 16, borderWidth: 1, borderColor: C.line, borderRadius: 16, backgroundColor: C.card },
+  menuLabel: { flex: 1, marginLeft: 12, fontSize: 16, color: C.text },
+  bottomNativeAdWrap: { alignSelf: 'stretch', paddingHorizontal: 20 },
+  // 개인정보처리방침 창
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.65)', justifyContent: 'center', alignItems: 'center', padding: 20 },
+  modalCard: { width: '100%', maxWidth: 500, minHeight: 320, borderWidth: 1, borderColor: C.line, borderRadius: 20, backgroundColor: C.cardAlt },
+  modalHeader: { padding: 20, borderBottomWidth: 1, borderBottomColor: C.line },
+  modalTitle: { fontSize: 19, fontWeight: '700', color: C.text, textAlign: 'center' },
+  modalContent: { flex: 1, minHeight: 180 },
+  modalContentContainer: { padding: 20, paddingBottom: 28 },
+  privacySection: { marginBottom: 24 },
+  privacySectionTitle: { fontSize: 16, fontWeight: '600', color: C.accent, marginBottom: 8 },
+  privacyText: { fontSize: 14, lineHeight: 22, color: C.text },
+  modalCloseButton: { margin: 20, marginTop: 12 },
 });
