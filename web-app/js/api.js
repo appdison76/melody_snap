@@ -72,7 +72,8 @@ async function recognizeMusic(audioBlob) {
     method: 'POST',
     body: (() => {
       const fd = new FormData();
-      fd.append('audio', audioBlob, 'recording.webm');
+      const ext = /wav/.test(audioBlob.type) ? 'wav' : /mp4/.test(audioBlob.type) ? 'm4a' : 'webm';
+      fd.append('audio', audioBlob, 'recording.' + ext);
       return fd;
     })(),
   });
@@ -120,53 +121,6 @@ async function getVideoInfo(url) {
   return await response.json();
 }
 
-// 다운로드 버튼 누를 때 primary → Railway 순으로 살아있는 서버 확인 (결과 30초 캐시)
-const PROBE_TIMEOUT_MS = 5000;
-const PROBE_CACHE_MS = 30000;
-let probeCache = { base: null, at: 0 };
-
-async function probeWorkingBaseUrl() {
-  const baseUrls = await getApiBaseUrls();
-  for (let i = 0; i < baseUrls.length; i++) {
-    const base = baseUrls[i].replace(/\/$/, '');
-    const controller = new AbortController();
-    const t = setTimeout(function () { controller.abort(); }, PROBE_TIMEOUT_MS);
-    try {
-      const res = await fetch(base + '/api/search', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', signal: controller.signal });
-      clearTimeout(t);
-      return base;
-    } catch (_) {
-      clearTimeout(t);
-    }
-  }
-  return null;
-}
-
-// 다운로드 URL 반환: probe로 확인(30초 캐시), 실패 시 config 첫 번째
-async function getDownloadBaseUrl() {
-  if (probeCache.base && (Date.now() - probeCache.at < PROBE_CACHE_MS)) return probeCache.base.replace(/\/$/, '');
-  const probed = await probeWorkingBaseUrl();
-  if (probed) {
-    probeCache = { base: probed, at: Date.now() };
-    return probed.replace(/\/$/, '');
-  }
-  const urls = await getApiBaseUrls();
-  return urls[0].replace(/\/$/, '');
-}
-
-// 다운로드도 config 순서(노트북 → Railway 등) 사용 (getDownloadBaseUrls는 사용처 없음, getDownloadBaseUrl만 사용)
-async function getDownloadBaseUrls() {
-  return getApiBaseUrls();
-}
-
-function downloadVideo(url) {
-  return getDownloadBaseUrl().then(base => base + '/api/download/video?url=' + encodeURIComponent(url));
-}
-
-function downloadAudio(url) {
-  return getDownloadBaseUrl().then(base => base + '/api/download/audio?url=' + encodeURIComponent(url));
-}
-
 // 파일명으로 쓸 수 있게 제목 정리 (불가 문자 제거, 길이 제한)
 function sanitizeFileName(title) {
   if (!title || typeof title !== 'string') return '';
@@ -188,56 +142,37 @@ async function isLikelyMediaResponse(res, blob) {
   return true;
 }
 
-// 웹 다운로드: config 순서대로 시도 (노트북 → Railway 등)
-async function downloadVideoWithFallback(videoUrl, suggestedFileName = 'video.mp4') {
+/**
+ * 파일을 이 화면에서 직접 받는다 (진행 상태를 보여 주기 위해). config 순서대로 서버를 시도.
+ * onProgress(받은 바이트): 0이면 서버가 아직 파일을 준비하는 중
+ */
+async function downloadMedia(kind, videoUrl, title, { onProgress, signal }) {
   const baseUrls = await getApiBaseUrls();
   let lastError = null;
-  for (let i = 0; i < baseUrls.length; i++) {
-    const base = baseUrls[i].replace(/\/$/, '');
-    const url = base + '/api/download/video?url=' + encodeURIComponent(videoUrl) + '&quality=highestvideo';
+  for (const b of baseUrls) {
+    const base = b.replace(/\/$/, '');
+    onProgress(0);
     try {
-      const res = await fetch(url);
+      const res = await fetch(`${base}/api/download/${kind}?url=${encodeURIComponent(videoUrl)}&quality=${kind === 'video' ? 'highestvideo' : 'highestaudio'}&title=${encodeURIComponent(title)}`, { signal });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const blob = await res.blob();
-      if (!(await isLikelyMediaResponse(res, blob))) throw new Error('Invalid response (e.g. ngrok error page)');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = suggestedFileName || 'video.mp4';
-      a.click();
-      URL.revokeObjectURL(a.href);
-      if (i > 0) console.log('[web-app API] Download fallback succeeded with URL #' + (i + 1), base);
-      return;
+      const chunks = [];
+      let received = 0;
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        received += value.length;
+        onProgress(received);
+      }
+      const blob = new Blob(chunks, { type: kind === 'video' ? 'video/mp4' : 'audio/mp4' });
+      // 서버는 실패해도 200으로 끝날 수 있어, 받은 내용이 진짜 파일인지 본다
+      if (!(await isLikelyMediaResponse(res, blob))) throw new Error('Invalid response');
+      return new File([blob], (sanitizeFileName(title) || kind) + (kind === 'video' ? '.mp4' : '.m4a'), { type: blob.type });
     } catch (e) {
+      if (signal.aborted) throw e;
       lastError = e;
-      console.warn('[web-app API] Video download failed for', base, e?.message);
-      if (i < baseUrls.length - 1) console.log('[web-app API] Trying next URL...');
-    }
-  }
-  throw lastError || new Error('다운로드에 실패했습니다.');
-}
-
-async function downloadAudioWithFallback(videoUrl, suggestedFileName = 'audio.m4a') {
-  const baseUrls = await getApiBaseUrls();
-  let lastError = null;
-  for (let i = 0; i < baseUrls.length; i++) {
-    const base = baseUrls[i].replace(/\/$/, '');
-    const url = base + '/api/download/audio?url=' + encodeURIComponent(videoUrl) + '&quality=highestaudio';
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const blob = await res.blob();
-      if (!(await isLikelyMediaResponse(res, blob))) throw new Error('Invalid response (e.g. ngrok error page)');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = suggestedFileName || 'audio.m4a';
-      a.click();
-      URL.revokeObjectURL(a.href);
-      if (i > 0) console.log('[web-app API] Download fallback succeeded with URL #' + (i + 1), base);
-      return;
-    } catch (e) {
-      lastError = e;
-      console.warn('[web-app API] Audio download failed for', base, e?.message);
-      if (i < baseUrls.length - 1) console.log('[web-app API] Trying next URL...');
+      console.warn('[web-app API] Download failed for', base, e?.message);
     }
   }
   throw lastError || new Error('다운로드에 실패했습니다.');
