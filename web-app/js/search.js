@@ -12,7 +12,7 @@ function parseYoutubeId(raw) {
     let u = (raw || '').trim();
     if (u.startsWith(':om/') || u.startsWith('om/')) u = 'https://www.youtub' + u;
     if (u.startsWith('be.com/')) u = 'https://www.youtu' + u;
-    const m = u.match(/(?:youtube\.com\/(?:shorts|live|embed)\/|youtube\.com\/watch\?(?:[^\s#]*&)?v=|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i);
+    const m = u.match(/(?:youtube\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:shorts|live|embed)\/|youtube\.com\/watch\?(?:[^\s#]*&)?v=|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i);
     return m ? m[1] : null;
 }
 
@@ -106,7 +106,7 @@ async function runSearch(text) {
     if (!q) return;
     const seq = ++searchSeq;
     const videoId = parseYoutubeId(q);
-    searchInput.value = q;
+    searchInput.value = videoId ? watchUrl(videoId) : q; // 공유 문구가 섞인 링크는 주소만 남긴다
     searchInput.blur();
     searchClearBtn.hidden = false;
     hideSuggestions();

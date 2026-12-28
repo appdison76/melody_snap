@@ -44,6 +44,9 @@ async function getApiBaseUrls() {
   return primary === DEFAULT_RAILWAY ? [DEFAULT_PRIMARY, DEFAULT_RAILWAY] : [primary, DEFAULT_RAILWAY];
 }
 
+// 서버 로그에서 웹 요청을 구분하는 표시
+const WEB_CLIENT_HEADERS = { 'X-Client': 'web-app' };
+
 async function fetchWithFallback(path, init = {}) {
   const baseUrls = await getApiBaseUrls();
   let lastError = null;
@@ -51,14 +54,15 @@ async function fetchWithFallback(path, init = {}) {
     const base = baseUrls[i].replace(/\/$/, '');
     const url = base + (path.startsWith('/') ? path : '/' + path);
     try {
-      const res = await fetch(url, init);
+      const res = await fetch(url, { ...init, headers: { ...WEB_CLIENT_HEADERS, ...(init.headers || {}) } });
       if (res.ok) {
         if (i > 0) console.log('[web-app API] Fallback succeeded with URL #' + (i + 1), base);
         return res;
       }
       throw new Error('HTTP ' + res.status);
     } catch (e) {
-      lastError = e;
+      // 서버가 답한 오류(404 노래 없음, 429 횟수 초과)를 다음 서버의 연결 실패가 덮지 않게 한다
+      if (!/^HTTP (404|429)$/.test(lastError?.message)) lastError = e;
       console.warn('[web-app API] Request failed for', base, e?.message);
       if (i < baseUrls.length - 1) console.log('[web-app API] Trying next URL...');
     }
@@ -153,7 +157,7 @@ async function downloadMedia(kind, videoUrl, title, { onProgress, signal }) {
     const base = b.replace(/\/$/, '');
     onProgress(0);
     try {
-      const res = await fetch(`${base}/api/download/${kind}?url=${encodeURIComponent(videoUrl)}&quality=${kind === 'video' ? 'highestvideo' : 'highestaudio'}&title=${encodeURIComponent(title)}`, { signal });
+      const res = await fetch(`${base}/api/download/${kind}?url=${encodeURIComponent(videoUrl)}&quality=${kind === 'video' ? 'highestvideo' : 'highestaudio'}&title=${encodeURIComponent(title)}&client=web-app`, { signal });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const chunks = [];
       let received = 0;
