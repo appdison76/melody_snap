@@ -1,0 +1,13 @@
+{
+  // 미디어커머스랩 홈페이지. 올리기: npx wrangler deploy
+  // DNS의 기존 A 줄은 그대로 두고, 아래 두 주소로 온 방문만 이 홈페이지로 보낸다.
+  // melodysnap, melodysnap-app 주소는 여기에 넣지 않는다.
+  "name": "mediacommercelab-home",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "mediacommercelab.com/*", "zone_name": "mediacommercelab.com" },
+    { "pattern": "www.mediacommercelab.com/*", "zone_name": "mediacommercelab.com" }
+  ],
+  "assets": { "directory": "./" }
+}

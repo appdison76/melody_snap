@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미디어커머스랩</title>
+<meta name="claude:search" content="미디어커머스랩 회사 홈페이지. 모두의 북마크, 멜로디스냅, 주식계산기 세 앱을 소개하고 스토어 설치 링크, 문의, 개인정보처리방침을 안내하는 한 페이지 사이트. 빨강, 흰색, 짙은 와인색 화면에 실제 앱 화면이 크게 보인다. 랜딩 페이지, 앱 소개 페이지.">
+<meta name="description" content="링크와 장소를 모으는 앱 모두의 북마크, 노래를 찾는 앱 멜로디스냅, 평단가를 계산하는 주식계산기를 만듭니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#d9161f;--deep:#b30d17;--wine:#17080c;--gold:#ffc76b;--ink:#1c1416;--sub:#5f5155}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "IBM Plex Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,p,ul{margin:0}
+h1,h2{line-height:1.2;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(30px,4vw,44px)}
+.in{max-width:1160px;margin:auto;padding-inline:clamp(20px,5vw,48px)}
+
+.hero{background:var(--red);color:#fff;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+header b{font-size:19px}
+nav{display:flex;gap:4px}
+nav a{padding:10px 12px;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.top p{font-size:19px;margin-top:20px;max-width:26em}
+.stage{position:relative;height:clamp(400px,46vw,560px)}
+.stage::before{content:"";position:absolute;inset:14% -50vw 0 22%;background:var(--deep);clip-path:polygon(0 0,100% 0,100% 100%,22% 100%)}
+.ph{border-radius:34px;overflow:hidden;border:7px solid #0c0506;background:#0c0506;box-shadow:0 22px 44px #3a000580}
+.ph img{width:100%;border-radius:26px;padding-top:12px;background:#fff}
+.ph img[src*=melody]{background:#17080c}
+.stage .ph{position:absolute}
+.stage .a{left:0;top:2%;width:min(48%,272px);z-index:3}
+.stage .c{left:41%;top:17%;width:min(36%,206px);z-index:2}
+.stage .b{right:0;top:32%;width:min(32%,184px);z-index:1}
+
+.app{padding-block:clamp(56px,8vw,104px)}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:center}
+.row .ph{width:min(100%,320px);justify-self:center}
+.duo{position:relative;justify-self:center;width:min(100%,320px)}
+.pea{position:absolute;left:-104px;bottom:-22px;width:150px}
+.name{display:flex;align-items:center;gap:14px;font-weight:700;font-size:20px;margin-bottom:22px}
+.name img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px #0002}
+.lead{margin-top:16px;font-size:18px;color:var(--sub);max-width:34em}
+ul{list-style:none;padding:0;margin-top:28px;border-top:1px solid #0002}
+li{padding:15px 0;border-bottom:1px solid #0002;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px}
+li b{color:var(--red)}
+.get{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.get a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.get a:hover{background:var(--red)}
+.note{margin-top:18px;font-size:15px;color:var(--sub)}
+.dark{background:var(--wine);color:#fff6f0}
+.dark .row{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.dark .ph{border-color:#43222b;box-shadow:none}
+.dark .lead{color:#d6b9bb}
+.dark ul,.dark li{border-color:#ffffff26}
+.dark li b{color:var(--gold)}
+.dark .get a{background:var(--gold);color:var(--wine)}
+.dark .get a:hover{background:#fff}
+
+.ask{background:var(--red);color:#fff;padding-block:clamp(48px,6vw,80px)}
+.ask .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.ask p{font-size:18px;margin-top:14px}
+.mail{display:block;text-decoration:none;overflow-wrap:anywhere;border-bottom:2px solid #fff;padding-bottom:12px;font-size:clamp(19px,2.4vw,25px);font-weight:700}
+footer{background:var(--red);color:#fff;font-size:15px}
+footer .in{border-top:1px solid #ffffff59;padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 26px}
+footer .in>:last-child{margin-left:auto}
+@media(max-width:760px){
+ .duo{width:min(76%,290px)}.duo .ph{width:100%}.pea{left:-40px;bottom:-50px;width:92px}
+ .top,.row,.dark .row,.ask .in{grid-template-columns:minmax(0,1fr)}
+ .top{padding-top:20px;gap:12px}
+ .stage{height:clamp(330px,88vw,540px)}
+ .stage .ph{border-width:5px;border-radius:26px}.stage .ph img{border-radius:20px}
+ .row>.ph{width:min(76%,290px)}
+ .dark .ph{order:2}
+ li{grid-template-columns:minmax(0,1fr);gap:2px}
+ header{flex-wrap:wrap;gap:4px;padding-block:16px 4px}header b{width:100%}
+ nav{margin-left:-10px}nav a{padding:10px;font-size:15px}
+ footer .in>:last-child{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+ <header><b>미디어커머스랩</b><nav aria-label="메뉴"><a href="#bookmark">북마크</a><a href="#melody">멜로디스냅</a><a href="#stock">주식계산기</a><a href="#contact">문의</a></nav></header>
+ <div class="top">
+  <div><h1>링크&nbsp;정리, 노래&nbsp;찾기, 주식&nbsp;계산을 돕는 앱을 만듭니다</h1><p>모두의 북마크, 멜로디스냅, 주식계산기를 만들고 운영합니다. 모두 무료로 설치할 수 있습니다.</p></div>
+  <div class="stage">
+   <div class="ph a"><img src="img/bookmark-home.webp" width="640" height="1250" alt="모두의 북마크 첫 화면. 저장한 링크가 종류별로 정리되어 있다"></div>
+   <div class="ph c"><img src="img/melody-home.webp" width="640" height="1250" alt="멜로디스냅 첫 화면. 가운데 마이크 버튼을 눌러 노래를 찾는다"></div>
+   <div class="ph b"><img src="img/stock-home.webp" width="640" height="1138" alt="주식계산기 메뉴 화면. 수익률, 물타기, 목표가 계산기 등이 모여 있다"></div>
+  </div>
+ </div>
+</div></div>
+<main>
+<section class="app" id="bookmark"><div class="in row">
+ <div>
+  <div class="name"><img src="img/bookmark-icon.webp" width="192" height="192" alt="">모두의 북마크</div>
+  <h2>저장만 하던 북마크, 이제 완두가 챙깁니다</h2>
+  <p class="lead">인스타에서 본 맛집, 유튜브 여행 영상, 카톡으로 받은 링크를 공유 한 번으로 저장하세요. 완두가 정리하고 장소를 찾아 길찾기까지 이어 줍니다. 가입하지 않고 바로 쓸 수 있습니다.</p>
+  <ul>
+   <li><b>공유 저장</b><span>어느 앱에서든 공유를 누르면 저장하고 종류별로 나눕니다.</span></li>
+   <li><b>장소 찾기</b><span>영상 설명에 나온 가게를 찾아 장소로 저장할지 물어봅니다.</span></li>
+   <li><b>길찾기</b><span>저장한 곳을 네이버지도, 카카오맵, 티맵으로 바로 엽니다.</span></li>
+   <li><b>꾸러미</b><span>맛집 여러 곳을 묶어 친구에게 한 번에 보냅니다.</span></li>
+  </ul>
+  <div class="get">
+   <a href="https://apps.apple.com/kr/app/id6839863348">아이폰 앱</a>
+   <a href="https://play.google.com/store/apps/details?id=com.appdison76.allbookmark">안드로이드 앱</a>
+   <a href="https://chromewebstore.google.com/detail/kjkijgnjigpbaldcdlakbmlmhfaljjnn">크롬 확장</a>
+  </div>
+ </div>
+ <div class="duo"><div class="ph"><img src="img/bookmark-home.webp" width="640" height="1250" alt="모두의 북마크 목록 화면"></div><img class="pea" src="img/wandu.webp" width="307" height="360" alt="두 팔을 든 완두 캐릭터"></div>
+</div></section>
+<section class="app dark" id="melody"><div class="in row">
+ <div class="ph"><img src="img/melody-home.webp" width="640" height="1250" alt="멜로디스냅 노래 찾기 화면"></div>
+ <div>
+  <div class="name"><img src="img/melody-icon.webp" width="192" height="192" alt="">멜로디스냅</div>
+  <h2>지금 나오는 노래의 제목을 찾아 줍니다</h2>
+  <p class="lead">카페나 거리에서 들은 노래가 궁금할 때 버튼을 한 번 누르세요. 10초쯤 듣고 제목과 가수를 알려 줍니다.</p>
+  <ul>
+   <li><b>듣고 찾기</b><span>주변에서 나오는 음악을 마이크로 듣고 찾습니다.</span></li>
+   <li><b>검색</b><span>제목이나 가수 이름으로도 찾습니다.</span></li>
+   <li><b>찜하기</b><span>마음에 든 노래를 모아 두고 다시 봅니다.</span></li>
+  </ul>
+  <div class="get"><a href="https://play.google.com/store/apps/details?id=com.appdison76.app">안드로이드 앱</a></div>
+ </div>
+</div></section>
+<section class="app" id="stock"><div class="in row">
+ <div>
+  <div class="name"><img src="img/stock-icon.webp" width="192" height="192" alt="">주식계산기</div>
+  <h2>물타기 평단가와 수익률을 바로 계산합니다</h2>
+  <p class="lead">보유 수량과 평단가, 추가로 살 가격을 넣으면 새 평단가가 나옵니다. 국내 주식과 미국 주식을 모두 계산할 수 있습니다.</p>
+  <ul>
+   <li><b>물타기</b><span>추가 매수 뒤의 평단가와 목표 수익률에 필요한 수량을 계산합니다.</span></li>
+   <li><b>수익률</b><span>수수료와 세금을 넣어 예상 수익을 미리 봅니다.</span></li>
+   <li><b>일일정산</b><span>날마다 번 금액과 잃은 금액을 일기처럼 적고 합계를 봅니다.</span></li>
+   <li><b>주식 뉴스</b><span>등록한 종목의 소식을 모아 봅니다.</span></li>
+  </ul>
+  <div class="get"><a href="https://play.google.com/store/apps/details?id=com.neovisioning.stockcalc">안드로이드 앱</a></div>
+  <p class="note">계산 결과는 참고용이며 실제 체결가, 세금, 수수료와 다를 수 있습니다.</p>
+ </div>
+ <div class="ph"><img src="img/stock-home.webp" width="640" height="1138" alt="주식계산기 메뉴 화면"></div>
+</div></section>
+</main>
+<section class="ask" id="contact"><div class="in">
+ <div><h2>문의</h2><p>앱 사용 중 불편한 점이나 제휴 제안을 보내 주세요.</p></div>
+ <a class="mail" href="mailto:appdison76@gmail.com">appdison76@gmail.com</a>
+</div></section>
+<footer><div class="in">
+ <a href="https://appdison76.github.io/allbookmark/privacy/">모두의 북마크 개인정보처리방침</a>
+ <a href="https://gist.githubusercontent.com/appdison76/4265816b374d72f9f58c8bcaadff9c5b/raw/faaeedec9d065987e838db8aa1395ac51bfbc748/gistfile1.txt">멜로디스냅 개인정보처리방침</a>
+ <a href="https://gist.githubusercontent.com/appdison76/f16291411f7ce46ade792ae37fd8c113/raw/7eef4026a7430f5eb6353d7714763ee837de9744/gistfile1.txt">주식계산기 개인정보처리방침</a>
+ <span>운영 소프트워크 · © 2026 미디어커머스랩</span>
+</div></footer>
+</body>
+</html>
