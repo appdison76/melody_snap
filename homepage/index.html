@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>미디어커머스랩</title>
 <meta name="claude:search" content="미디어커머스랩 회사 홈페이지. 모두의 북마크, 멜로디스냅, 주식계산기 세 앱과 회생·파산 업무 프로그램 로우마스터를 소개하고 스토어 설치 링크, 문의, 개인정보처리방침을 안내하는 한 페이지 사이트. 빨강, 흰색, 짙은 보라색 화면에 실제 앱 화면이 크게 보인다. 랜딩 페이지, 앱 소개 페이지.">
-<meta name="description" content="링크와 장소를 모으는 앱 모두의 북마크, 노래를 찾는 앱 멜로디스냅, 평단가를 계산하는 주식계산기와 회생·파산 업무 프로그램 로우마스터를 만듭니다.">
+<meta name="description" content="어떤 비즈니스든 필요한 플랫폼을 개발하고 운영하며 비즈니스 생태계를 만드는 회사입니다. 모두의 북마크, 멜로디스냅, 주식계산기, 로우마스터를 운영합니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--red:#d9161f;--deep:#b30d17;--gold:#ffc76b;--ink:#1c1416;--sub:#5f5155}
@@ -28,7 +28,7 @@ nav{display:flex;gap:4px}
 nav a{padding:10px 12px;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap}
 nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.top p{font-size:19px;margin-top:20px;max-width:26em}
+.top p{text-wrap:pretty;font-size:19px;margin-top:20px;max-width:26em}
 .stage{position:relative;height:clamp(400px,46vw,560px)}
 .stage::before{content:"";position:absolute;inset:14% -50vw 0 22%;background:var(--deep);clip-path:polygon(0 0,100% 0,100% 100%,22% 100%)}
 .ph{border-radius:34px;overflow:hidden;border:7px solid #0c0506;background:#0c0506;box-shadow:0 22px 44px #3a000580}
@@ -54,6 +54,21 @@ li b{color:var(--red)}
 .get a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
 .get a:hover{background:var(--red)}
 .note{margin-top:18px;font-size:15px;color:var(--sub)}
+.films{display:grid;grid-template-columns:minmax(0,1.778fr) repeat(3,minmax(0,.5625fr));gap:16px;margin-top:clamp(48px,6vw,80px)}
+.film{position:relative;display:block;border-radius:14px;overflow:hidden;background:#000}
+.film img{width:100%;height:100%;object-fit:cover}
+.film::before{content:"";position:absolute;left:50%;top:62%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff;box-shadow:0 6px 20px #0007}
+.film::after{content:"";position:absolute;left:50%;top:62%;margin:-11px 0 0 -6px;border:solid #0000;border-width:11px 0 11px 18px;border-left-color:var(--red)}
+.film:hover::before{background:var(--gold)}
+.more{margin-top:14px;font-size:15px;color:var(--sub)}
+.film:not([data-tall])::before{left:calc(100% - 46px);top:calc(100% - 46px)}.film:not([data-tall])::after{left:calc(100% - 46px);top:calc(100% - 46px)}
+.law .film::after{border-left-color:var(--navy)}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto;overflow:visible}
+dialog::backdrop{background:#000c}
+dialog iframe{display:block;border:0;border-radius:12px;background:#000;width:min(94vw,1080px,142vh);aspect-ratio:16/9}
+dialog.tall iframe{width:min(92vw,400px,46vh);aspect-ratio:9/16}
+dialog button{position:absolute;right:0;top:-54px;height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+
 .dark{background:#0d0b1c;color:#f6f5fb}
 .dark .row{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .dark .ph{border-color:#2b2b3d;box-shadow:0 0 70px #7a3cff40}
@@ -73,8 +88,8 @@ li b{color:var(--red)}
 .law h3+p{margin-top:12px;color:var(--sub)}
 .wide{margin-top:44px;border-radius:14px;overflow:hidden;border:1px solid #1e3a8a33;background:#fff;box-shadow:0 18px 40px #1e3a8a26}
 .wide img{width:100%}
-.pair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);margin-top:36px}
-.pair ul{margin-top:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:36px}
+.pair ul{margin-top:20px}
 .law .self{margin-top:clamp(56px,7vw,88px);padding-top:clamp(56px,7vw,88px);border-top:1px solid #1e3a8a33}
 
 .ask{background:var(--red);color:#fff;padding-block:clamp(48px,6vw,80px)}
@@ -85,12 +100,13 @@ footer{background:var(--red);color:#fff;font-size:15px}
 footer .in{border-top:1px solid #ffffff59;padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 26px}
 footer .in>:last-child{margin-left:auto}
 @media(max-width:760px){
+ .films{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.films .film:first-child{grid-column:1/-1}.films .film+.film::before{width:44px;height:44px;margin:-22px}.films .film+.film::after{margin:-8px 0 0 -4px;border-width:8px 0 8px 13px}
  .duo{width:min(76%,290px)}.duo .ph{width:100%}.pea{left:-40px;bottom:-50px;width:92px}
  .top,.row,.dark .row,.ask .in{grid-template-columns:minmax(0,1fr)}
  .top{padding-top:20px;gap:12px}
  .stage{height:clamp(330px,88vw,540px)}
  .stage .ph{border-width:5px;border-radius:26px}.stage .ph img{border-radius:20px}
- .row>.ph{width:min(76%,290px)}.pair{grid-template-columns:minmax(0,1fr)}.wide{margin-top:32px}
+ .row>.ph{width:min(76%,290px)}.pair{grid-template-columns:minmax(0,1fr)}.pair>:first-child{order:2}.wide{margin-top:32px}
  .dark .ph{order:2}
  li{grid-template-columns:minmax(0,1fr);gap:2px}
  header{flex-wrap:wrap;gap:4px;padding-block:16px 4px}header b{width:100%}
@@ -104,7 +120,7 @@ footer .in>:last-child{margin-left:auto}
 <div class="hero"><div class="in">
  <header><b>미디어커머스랩</b><nav aria-label="메뉴"><a href="#bookmark">북마크</a><a href="#melody">멜로디스냅</a><a href="#stock">주식계산기</a><a href="#law">로우마스터</a><a href="#contact">문의</a></nav></header>
  <div class="top">
-  <div><h1>링크&nbsp;정리, 노래&nbsp;찾기, 주식&nbsp;계산을 돕는 앱을 만듭니다</h1><p>모두의 북마크, 멜로디스냅, 주식계산기는 무료로 설치할 수 있습니다. 회생·파산 업무를 돕는 로우마스터도 운영합니다.</p></div>
+  <div><h1>어떤 비즈니스든, 필요한&nbsp;플랫폼을 개발하고&nbsp;운영합니다</h1><p>플랫폼을 하나씩 더해 비즈니스 생태계를 만들어 갑니다. 지금은 모두의 북마크, 멜로디스냅, 주식계산기, 로우마스터를 운영하고 있습니다.</p></div>
   <div class="stage">
    <div class="ph a"><img src="img/bookmark-home.webp" width="640" height="1179" alt="모두의 북마크 첫 화면. 저장한 링크가 종류별로 정리되어 있다"></div>
    <div class="ph c"><img src="img/melody-home.webp" width="640" height="1250" alt="멜로디스냅 첫 화면. 가운데 마이크 버튼을 눌러 노래를 찾는다"></div>
@@ -131,6 +147,15 @@ footer .in>:last-child{margin-left:auto}
   </div>
  </div>
  <div class="duo"><div class="ph"><img src="img/bookmark-home.webp" width="640" height="1179" alt="모두의 북마크 목록 화면"></div><img class="pea" src="img/wandu.webp" width="307" height="360" alt="두 팔을 든 완두 캐릭터"></div>
+</div>
+<div class="in">
+ <div class="films">
+  <a class="film" href="https://www.youtube.com/watch?v=0hzQARdZj4M" data-v="0hzQARdZj4M" aria-label="링크 저장, 이제 한 번에 끝 영상 재생"><img src="img/video-bookmark.webp" width="960" height="540" loading="lazy" alt=""></a>
+  <a class="film" href="https://www.youtube.com/shorts/-d1nf8z0DsQ" data-v="-d1nf8z0DsQ" data-tall aria-label="석 달 전에 저장한 맛집이 바로 옆집이었다 영상 재생"><img src="img/short-next.webp" width="360" height="640" loading="lazy" alt=""></a>
+  <a class="film" href="https://www.youtube.com/shorts/xldCMi7kGEo" data-v="xldCMi7kGEo" data-tall aria-label="영상만 공유했는데 제주 맛집 7곳 완성 영상 재생"><img src="img/short-jeju.webp" width="360" height="640" loading="lazy" alt=""></a>
+  <a class="film" href="https://www.youtube.com/shorts/5oa5E7W1Y_w" data-v="5oa5E7W1Y_w" data-tall aria-label="사장님, 저 단골인데요 영상 재생"><img src="img/short-regular.webp" width="360" height="640" loading="lazy" alt=""></a>
+ </div>
+ <p class="more"><a href="https://www.youtube.com/@modubookmark">유튜브에서 영상 더 보기</a></p>
 </div></section>
 <section class="app dark" id="melody"><div class="in row">
  <div class="ph"><img src="img/melody-home.webp" width="640" height="1250" alt="멜로디스냅 노래 찾기 화면"></div>
@@ -168,13 +193,15 @@ footer .in>:last-child{margin-left:auto}
  <p class="lead">법률사무소가 쓰는 업무 프로그램과, 혼자 개인회생을 준비하는 분이 쓰는 웹 서비스가 있습니다.</p>
  <div class="wide"><img src="img/law-office.webp" width="1600" height="1000" loading="lazy" alt="로우마스터 사무소용 홈 화면. 이번 달 수임과 기일, 미수금이 보이고 오른쪽에 AI 대화창이 있다"></div>
  <div class="pair">
+  <div><a class="film" href="https://www.youtube.com/watch?v=CEZdqjRaGUY" data-v="CEZdqjRaGUY" aria-label="야근은 누가, 로우마스터 소개 영상 재생"><img src="img/video-law.webp" width="960" height="540" loading="lazy" alt=""></a>
+   <p class="more">영상 속 고객 정보는 가짜이고 등장인물은 AI로 만든 가상 인물입니다. <a href="https://www.youtube.com/@lawmaster-ai">유튜브 채널</a></p></div>
   <div><h3>법률사무소용</h3><p>상담부터 종결까지 사건 하나에 모아 관리합니다.</p>
-   <div class="get"><a href="https://app.lawmaster-ai.com/welcome">사무소용 둘러보기</a></div></div>
   <ul>
    <li><b>서식 작성</b><span>개인회생 12종, 파산 10종 서식을 입력한 내용으로 만듭니다.</span></li>
    <li><b>서류 읽기</b><span>부채증명서나 급여명세서를 올리면 AI가 읽어 칸을 채웁니다.</span></li>
    <li><b>사건 관리</b><span>기일, 부채증명, 수금을 한 화면에서 봅니다.</span></li>
   </ul>
+   <div class="get"><a href="https://app.lawmaster-ai.com/welcome">사무소용 둘러보기</a></div></div>
  </div>
  <div class="row self">
   <div>
@@ -203,5 +230,18 @@ footer .in>:last-child{margin-left:auto}
  <a href="https://app.lawmaster-ai.com/privacy">로우마스터 개인정보처리방침</a>
  <span>운영 소프트워크 · © 2026 미디어커머스랩</span>
 </div></footer>
+<dialog aria-label="영상"><button type="button">닫기</button><div></div></dialog>
+<script>
+{const d=document.querySelector('dialog'),box=d.querySelector('div');
+for(const a of document.querySelectorAll('.film'))a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||!d.showModal)return;
+ e.preventDefault();
+ const f=document.createElement('iframe');
+ f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0&playsinline=1';
+ f.title=a.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ d.classList.toggle('tall','tall' in a.dataset);box.replaceChildren(f);d.showModal()});
+d.addEventListener('close',()=>{if(!d.open)box.replaceChildren()});
+d.addEventListener('click',e=>{if(e.target===d||e.target.tagName==='BUTTON')d.close()})}
+</script>
 </body>
 </html>
