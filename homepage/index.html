@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>미디어커머스랩</title>
-<meta name="claude:search" content="미디어커머스랩 회사 홈페이지. 모두의 북마크, 멜로디스냅, 주식계산기 세 앱을 소개하고 스토어 설치 링크, 문의, 개인정보처리방침을 안내하는 한 페이지 사이트. 빨강, 흰색, 짙은 와인색 화면에 실제 앱 화면이 크게 보인다. 랜딩 페이지, 앱 소개 페이지.">
-<meta name="description" content="링크와 장소를 모으는 앱 모두의 북마크, 노래를 찾는 앱 멜로디스냅, 평단가를 계산하는 주식계산기를 만듭니다.">
+<meta name="claude:search" content="미디어커머스랩 회사 홈페이지. 모두의 북마크, 멜로디스냅, 주식계산기 세 앱과 회생·파산 업무 프로그램 로우마스터를 소개하고 스토어 설치 링크, 문의, 개인정보처리방침을 안내하는 한 페이지 사이트. 빨강, 흰색, 짙은 와인색 화면에 실제 앱 화면이 크게 보인다. 랜딩 페이지, 앱 소개 페이지.">
+<meta name="description" content="링크와 장소를 모으는 앱 모두의 북마크, 노래를 찾는 앱 멜로디스냅, 평단가를 계산하는 주식계산기와 회생·파산 업무 프로그램 로우마스터를 만듭니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--red:#d9161f;--deep:#b30d17;--wine:#17080c;--gold:#ffc76b;--ink:#1c1416;--sub:#5f5155}
@@ -63,6 +63,20 @@ li b{color:var(--red)}
 .dark .get a{background:var(--gold);color:var(--wine)}
 .dark .get a:hover{background:#fff}
 
+.law{background:#eef1f8;--navy:#1e3a8a}
+.law .lead{max-width:38em}
+.law li b{color:var(--navy)}
+.law .get a{background:var(--navy)}
+.law .get a:hover{background:var(--ink)}
+.law .ph{box-shadow:0 22px 44px #1e3a8a33}
+.law h3{margin:0;font-size:clamp(23px,2.6vw,29px);line-height:1.3;letter-spacing:-.02em}
+.law h3+p{margin-top:12px;color:var(--sub)}
+.wide{margin-top:44px;border-radius:14px;overflow:hidden;border:1px solid #1e3a8a33;background:#fff;box-shadow:0 18px 40px #1e3a8a26}
+.wide img{width:100%}
+.pair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);margin-top:36px}
+.pair ul{margin-top:0}
+.law .self{margin-top:clamp(56px,7vw,88px);padding-top:clamp(56px,7vw,88px);border-top:1px solid #1e3a8a33}
+
 .ask{background:var(--red);color:#fff;padding-block:clamp(48px,6vw,80px)}
 .ask .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
 .ask p{font-size:18px;margin-top:14px}
@@ -76,7 +90,7 @@ footer .in>:last-child{margin-left:auto}
  .top{padding-top:20px;gap:12px}
  .stage{height:clamp(330px,88vw,540px)}
  .stage .ph{border-width:5px;border-radius:26px}.stage .ph img{border-radius:20px}
- .row>.ph{width:min(76%,290px)}
+ .row>.ph{width:min(76%,290px)}.pair{grid-template-columns:minmax(0,1fr)}.wide{margin-top:32px}
  .dark .ph{order:2}
  li{grid-template-columns:minmax(0,1fr);gap:2px}
  header{flex-wrap:wrap;gap:4px;padding-block:16px 4px}header b{width:100%}
@@ -88,9 +102,9 @@ footer .in>:last-child{margin-left:auto}
 </head>
 <body>
 <div class="hero"><div class="in">
- <header><b>미디어커머스랩</b><nav aria-label="메뉴"><a href="#bookmark">북마크</a><a href="#melody">멜로디스냅</a><a href="#stock">주식계산기</a><a href="#contact">문의</a></nav></header>
+ <header><b>미디어커머스랩</b><nav aria-label="메뉴"><a href="#bookmark">북마크</a><a href="#melody">멜로디스냅</a><a href="#stock">주식계산기</a><a href="#law">로우마스터</a><a href="#contact">문의</a></nav></header>
  <div class="top">
-  <div><h1>링크&nbsp;정리, 노래&nbsp;찾기, 주식&nbsp;계산을 돕는 앱을 만듭니다</h1><p>모두의 북마크, 멜로디스냅, 주식계산기를 만들고 운영합니다. 모두 무료로 설치할 수 있습니다.</p></div>
+  <div><h1>링크&nbsp;정리, 노래&nbsp;찾기, 주식&nbsp;계산을 돕는 앱을 만듭니다</h1><p>모두의 북마크, 멜로디스냅, 주식계산기는 무료로 설치할 수 있습니다. 회생·파산 업무를 돕는 로우마스터도 운영합니다.</p></div>
   <div class="stage">
    <div class="ph a"><img src="img/bookmark-home.webp" width="640" height="1250" alt="모두의 북마크 첫 화면. 저장한 링크가 종류별로 정리되어 있다"></div>
    <div class="ph c"><img src="img/melody-home.webp" width="640" height="1250" alt="멜로디스냅 첫 화면. 가운데 마이크 버튼을 눌러 노래를 찾는다"></div>
@@ -148,15 +162,45 @@ footer .in>:last-child{margin-left:auto}
  </div>
  <div class="ph"><img src="img/stock-home.webp" width="640" height="1138" alt="주식계산기 메뉴 화면"></div>
 </div></section>
+<section class="app law" id="law"><div class="in">
+ <div class="name"><img src="img/law-icon.svg" width="64" height="64" alt="">로우마스터</div>
+ <h2>회생·파산 업무를 사무소와 개인 모두 쉽게</h2>
+ <p class="lead">법률사무소가 쓰는 업무 프로그램과, 혼자 개인회생을 준비하는 분이 쓰는 웹 서비스가 있습니다.</p>
+ <div class="wide"><img src="img/law-office.webp" width="1600" height="1000" loading="lazy" alt="로우마스터 사무소용 홈 화면. 이번 달 수임과 기일, 미수금이 보이고 오른쪽에 AI 대화창이 있다"></div>
+ <div class="pair">
+  <div><h3>법률사무소용</h3><p>상담부터 종결까지 사건 하나에 모아 관리합니다.</p>
+   <div class="get"><a href="https://app.lawmaster-ai.com/welcome">사무소용 둘러보기</a></div></div>
+  <ul>
+   <li><b>서식 작성</b><span>개인회생 12종, 파산 10종 서식을 입력한 내용으로 만듭니다.</span></li>
+   <li><b>서류 읽기</b><span>부채증명서나 급여명세서를 올리면 AI가 읽어 칸을 채웁니다.</span></li>
+   <li><b>사건 관리</b><span>기일, 부채증명, 수금을 한 화면에서 봅니다.</span></li>
+  </ul>
+ </div>
+ <div class="row self">
+  <div>
+   <h3>개인용 웹, 나 혼자 개인회생</h3>
+   <p>질문에 답하면 법원에 낼 서식이 채워집니다. 계산은 무료이고 서식 받기는 3만원입니다.</p>
+   <ul>
+    <li><b>무료 계산</b><span>소득과 빚을 넣어 한 달에 갚을 금액을 어림해 봅니다.</span></li>
+    <li><b>서류 사진</b><span>서류를 찍어 올리면 해당하는 칸이 채워집니다.</span></li>
+    <li><b>사무소 연결</b><span>혼자 하기 어려우면 답한 내용 그대로 사무소에 맡깁니다.</span></li>
+   </ul>
+   <div class="get"><a href="https://app.lawmaster-ai.com/self/rehab">개인용 시작하기</a></div>
+   <p class="note">지금은 웹에서 쓸 수 있고 앱은 준비 중입니다. 로우마스터는 법원 서식 작성을 돕는 도구이며 사건을 대신 맡지 않습니다.</p>
+  </div>
+  <div class="ph"><img src="img/law-self.webp" width="640" height="1136" loading="lazy" alt="나 혼자 개인회생 화면. 예시 인물의 다음 법원 기일과 월 변제금 계산 결과가 보인다"></div>
+ </div>
+</div></section>
 </main>
 <section class="ask" id="contact"><div class="in">
- <div><h2>문의</h2><p>앱 사용 중 불편한 점이나 제휴 제안을 보내 주세요.</p></div>
+ <div><h2>문의</h2><p>사용 중 불편한 점이나 제휴 제안을 보내 주세요.</p></div>
  <a class="mail" href="mailto:appdison76@gmail.com">appdison76@gmail.com</a>
 </div></section>
 <footer><div class="in">
  <a href="https://appdison76.github.io/allbookmark/privacy/">모두의 북마크 개인정보처리방침</a>
  <a href="https://gist.githubusercontent.com/appdison76/4265816b374d72f9f58c8bcaadff9c5b/raw/faaeedec9d065987e838db8aa1395ac51bfbc748/gistfile1.txt">멜로디스냅 개인정보처리방침</a>
  <a href="https://gist.githubusercontent.com/appdison76/f16291411f7ce46ade792ae37fd8c113/raw/7eef4026a7430f5eb6353d7714763ee837de9744/gistfile1.txt">주식계산기 개인정보처리방침</a>
+ <a href="https://app.lawmaster-ai.com/privacy">로우마스터 개인정보처리방침</a>
  <span>운영 소프트워크 · © 2026 미디어커머스랩</span>
 </div></footer>
 </body>
