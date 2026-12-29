@@ -36,6 +36,7 @@ import {
   setupNotificationListeners,
   requestNotificationPermission 
 } from '../services/notifications';
+import { texts } from '../locales/current';
 
 export default function MusicRecognitionScreen({ navigation }) {
   const { currentLanguage } = useLanguage();
@@ -324,10 +325,10 @@ export default function MusicRecognitionScreen({ navigation }) {
           let errorMessage;
           if (isNoResult) {
             // ACRCloud DB에 없는 경우
-            errorMessage = t.musicRecognitionNoResult || '음악을 찾을 수 없습니다.\n\n- 음악의 다른 구간을 시도해보세요\n- 다른 곡으로 다시 시도해보세요';
+            errorMessage = texts().musicRecognitionNoResult;
           } else {
             // 다른 에러 (마이크 문제, 음악 재생 안 됨 등)
-            errorMessage = t.musicRecognitionFailed || '음악을 인식하지 못했습니다.\n\n- 음악이 재생 중인지 확인하세요\n- 마이크가 음악 소리를 들을 수 있는지 확인하세요\n- 주변이 너무 시끄럽지 않은지 확인하세요';
+            errorMessage = texts().musicRecognitionFailed;
           }
           
           // 화면에 에러 메시지 표시 (Alert 대신)
@@ -637,7 +638,7 @@ export default function MusicRecognitionScreen({ navigation }) {
               'android.permission.FOREGROUND_SERVICE_MICROPHONE',
               {
                 title: t.musicRecognitionPermissionTitle,
-                message: '백그라운드에서 음악 인식을 위해 마이크 포그라운드 서비스 권한이 필요합니다.',
+                message: t.micBackgroundPermission,
                 buttonNeutral: t.later,
                 buttonNegative: t.cancel,
                 buttonPositive: t.allow,
@@ -757,7 +758,7 @@ export default function MusicRecognitionScreen({ navigation }) {
             
             if (!initResult) {
               console.error('[MusicRecognitionScreen] ❌ ACRCloud initialization failed');
-              Alert.alert(t.error, 'ACRCloud 초기화에 실패했습니다. 앱을 재시작해주세요.');
+              Alert.alert(t.error, t.recognizerInitFailed);
               setIsRecognizing(false);
               return;
             }
@@ -765,7 +766,7 @@ export default function MusicRecognitionScreen({ navigation }) {
             console.log('[MusicRecognitionScreen] ✅ ACRCloud initialized successfully');
           } catch (error) {
             console.error('[MusicRecognitionScreen] ❌ Error initializing ACRCloud:', error);
-            Alert.alert(t.error, `ACRCloud 초기화 실패: ${error.message}`);
+            Alert.alert(t.error, t.recognizerInitFailed);
             setIsRecognizing(false);
             return;
           }
@@ -918,7 +919,7 @@ export default function MusicRecognitionScreen({ navigation }) {
           
           // 결과가 없으면 화면에 에러 메시지 표시 및 알림 발송
           if (!recognitionResultRef.current) {
-            const errorMessage = t.musicRecognitionFailed || '음악을 인식하지 못했습니다.\n\n- 음악이 재생 중인지 확인하세요\n- 마이크가 음악 소리를 들을 수 있는지 확인하세요\n- 주변이 너무 시끄럽지 않은지 확인하세요';
+            const errorMessage = texts().musicRecognitionFailed;
             setRecognitionError(errorMessage);
             sendRecognitionFailedNotification(errorMessage);
           }

@@ -7,6 +7,8 @@ import {
   NativeAsset,
   NativeAssetType,
 } from 'react-native-google-mobile-ads';
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../locales/translations';
 import { C } from '../theme';
 
 /** AdMob 네이티브 광고 — 가져오기 목록 푸터, 음악 찾기 인식 직후 등 */
@@ -23,6 +25,8 @@ function iconUri(icon) {
  * @param {boolean} [props.flushHorizontal] — true면 좌우 추가 마진 없음 (ScrollView 등 이미 padding 있는 영역)
  */
 export default function InlineNativeAd({ style, flushHorizontal = false }) {
+  const { currentLanguage } = useLanguage();
+  const t = translations[currentLanguage] || translations.ko;
   const [nativeAd, setNativeAd] = useState(null);
   const [failed, setFailed] = useState(false);
 
@@ -63,7 +67,7 @@ export default function InlineNativeAd({ style, flushHorizontal = false }) {
   return (
     <View style={[flushHorizontal ? styles.outerFlush : styles.outerInset, style]}>
       <NativeAdView nativeAd={nativeAd} style={styles.card}>
-        <Text style={styles.adLabel}>광고</Text>
+        <Text style={styles.adLabel}>{t.adLabel}</Text>
 
         <View style={styles.topRow}>
           {iconSource ? (

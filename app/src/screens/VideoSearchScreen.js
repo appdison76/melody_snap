@@ -299,7 +299,8 @@ export default function VideoSearchScreen({ navigation, route }) {
           ]
         );
       } else {
-        Alert.alert(t.searchErrorTitle, error.message || t.searchError);
+        // 서버가 보내는 안내는 한국어라서 다른 언어에서는 번역된 문구를 보여준다
+        Alert.alert(t.searchErrorTitle, (currentLanguage === 'ko' && error.message) || t.searchError);
       }
       setLoading(false);
     }
@@ -551,7 +552,8 @@ export default function VideoSearchScreen({ navigation, route }) {
                           ]
                         );
                       } else {
-                        Alert.alert(t.searchErrorTitle, error.message || t.searchError);
+                        // 서버가 보내는 안내는 한국어라서 다른 언어에서는 번역된 문구를 보여준다
+        Alert.alert(t.searchErrorTitle, (currentLanguage === 'ko' && error.message) || t.searchError);
                       }
                       setLoading(false);
                     }

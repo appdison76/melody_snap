@@ -1,5 +1,15 @@
 export const translations = {
   ko: {
+    adLabel: '광고',
+    recognitionDone: '음악 인식 완료',
+    recognitionFailedTitle: '음악 인식 실패',
+    backupSaveTitle: '찜하기 백업 저장',
+    recognizerInitFailed: '음악 인식을 준비하지 못했습니다. 앱을 다시 시작해주세요.',
+    micBackgroundPermission: '다른 화면을 보는 동안에도 음악을 인식하려면 마이크 권한이 필요합니다.',
+    searchErrorTitle: '검색 오류',
+    close: '닫기',
+    settingsTitle: '설정',
+
     // 보라색 디자인에서 새로 쓰는 문구
     findSongTitle: '눌러서 노래 찾기',
     findSongHint: '주변에서 나오는 음악을 들려주세요',
@@ -222,6 +232,15 @@ export const translations = {
     emptyListHint: '새로 만들기를 눌러 추가하세요',
   },
   en: {
+    adLabel: 'Ad',
+    recognitionDone: 'Song found',
+    recognitionFailedTitle: 'Song not found',
+    backupSaveTitle: 'Save favorites backup',
+    recognizerInitFailed: 'Could not get music recognition ready. Please restart the app.',
+    micBackgroundPermission: 'Microphone permission is needed to recognize music while you use other apps.',
+    close: 'Close',
+    settingsTitle: 'Settings',
+
     // 보라색 디자인에서 새로 쓰는 문구
     findSongTitle: 'Tap to find a song',
     findSongHint: 'Play the music around you',
@@ -445,6 +464,15 @@ export const translations = {
     emptyListHint: 'Press create new to add',
   },
   ja: {
+    adLabel: '広告',
+    recognitionDone: '曲が見つかりました',
+    recognitionFailedTitle: '曲が見つかりませんでした',
+    backupSaveTitle: 'お気に入りのバックアップを保存',
+    recognizerInitFailed: '音楽認識の準備ができませんでした。アプリを再起動してください。',
+    micBackgroundPermission: '他の画面を見ている間も音楽を認識するには、マイクの権限が必要です。',
+    close: '閉じる',
+    settingsTitle: '設定',
+
     // 보라색 디자인에서 새로 쓰는 문구
     findSongTitle: 'タップして曲を探す',
     findSongHint: '周りで流れている音楽を聴かせてください',
@@ -620,7 +648,7 @@ export const translations = {
     musicRecognition: '音楽検索',
     musicRecognitionTapToStart: 'ボタンをタップして音楽を認識してください',
     musicRecognitionListening: '音楽を聞いています...',
-    musicRecognitionListeningHint: '周囲の音楽やデバイスから流れる音を聞かせてください',
+    musicRecognitionListeningHint: '周りの音楽や端末の音を聞かせてください',
     musicRecognitionHowToUse: '💡 ボタンを押すと自動的に認識します。停止ボタンを押す必要はありません。',
     musicRecognitionVolumeCheck: '🔊 マイクが音を受け取っているか確認してください。音量を大きくしてください。',
     musicRecognitionInstructions: '💡 使い方: ボタンを押すと自動的に音楽を認識します。\n音楽が再生されているときにボタンを押してください。',
@@ -668,6 +696,15 @@ export const translations = {
     emptyListHint: '新規作成を押して追加してください',
   },
   zh: {
+    adLabel: '广告',
+    recognitionDone: '已找到歌曲',
+    recognitionFailedTitle: '未找到歌曲',
+    backupSaveTitle: '保存收藏备份',
+    recognizerInitFailed: '音乐识别未能准备好，请重新启动应用。',
+    micBackgroundPermission: '使用其他应用时识别音乐需要麦克风权限。',
+    close: '关闭',
+    settingsTitle: '设置',
+
     // 보라색 디자인에서 새로 쓰는 문구
     findSongTitle: '点击查找歌曲',
     findSongHint: '请播放周围的音乐',
