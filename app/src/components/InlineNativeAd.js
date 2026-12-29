@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'stretch',
     marginTop: 12,
-    minHeight: 180,
+    minHeight: 120, // 더 크게 잡으면 넓은 광고 그림이 칸 밖으로 넘친다
     maxHeight: 240,
     backgroundColor: C.cardAlt,
     borderRadius: 8,
