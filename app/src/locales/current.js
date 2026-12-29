@@ -9,3 +9,5 @@ export const setTextLanguage = (language) => {
 };
 
 export const texts = () => translations[current] || translations.ko;
+
+export const getTextLanguage = () => current;

@@ -230,6 +230,9 @@ export const translations = {
     playlistEmpty: '플레이리스트가 없습니다',
     bookmarkGroupEmpty: '찜하기그룹이 없습니다',
     emptyListHint: '새로 만들기를 눌러 추가하세요',
+    updateTitle: '업데이트 필요',
+    updateMessage: '새로운 버전이 있습니다. 업데이트가 필요합니다.',
+    updateButton: '업데이트',
   },
   en: {
     adLabel: 'Ad',
@@ -462,6 +465,9 @@ export const translations = {
     playlistEmpty: 'No playlists',
     bookmarkGroupEmpty: 'No bookmark groups',
     emptyListHint: 'Press create new to add',
+    updateTitle: 'Update required',
+    updateMessage: 'A new version is available. Please update to continue.',
+    updateButton: 'Update',
   },
   ja: {
     adLabel: '広告',
@@ -694,6 +700,9 @@ export const translations = {
     playlistEmpty: 'プレイリストがありません',
     bookmarkGroupEmpty: 'ブックマークグループがありません',
     emptyListHint: '新規作成を押して追加してください',
+    updateTitle: 'アップデートが必要です',
+    updateMessage: '新しいバージョンがあります。アップデートしてください。',
+    updateButton: 'アップデート',
   },
   zh: {
     adLabel: '广告',
@@ -926,6 +935,9 @@ export const translations = {
     playlistEmpty: '没有播放列表',
     bookmarkGroupEmpty: '没有书签组',
     emptyListHint: '按新建添加',
+    updateTitle: '需要更新',
+    updateMessage: '有新版本可用，请更新后继续使用。',
+    updateButton: '更新',
   },
 };
 
