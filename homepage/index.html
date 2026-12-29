@@ -6,15 +6,15 @@
 <title>미디어커머스랩</title>
 <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="claude:search" content="미디어커머스랩 회사 홈페이지. 모두의 북마크, 멜로디스냅, 주식계산기 세 앱과 회생·파산 업무 프로그램 로우마스터를 소개하고 스토어 설치 링크, 문의, 개인정보처리방침을 안내하는 한 페이지 사이트. 빨강, 흰색, 짙은 보라색 화면에 실제 앱 화면이 크게 보인다. 랜딩 페이지, 앱 소개 페이지.">
-<meta name="description" content="어떤 비즈니스든 필요한 플랫폼을 개발하고 운영하며 비즈니스 생태계를 만드는 회사입니다. 모두의 북마크, 멜로디스냅, 주식계산기, 로우마스터를 운영합니다.">
+<meta name="claude:search" content="미디어커머스랩 회사 홈페이지. 모두의 북마크, 멜로디스냅, 셈봇 주식계산기 세 앱과 회생·파산 업무 프로그램 로우마스터를 소개하고 스토어 설치 링크, 문의, 개인정보처리방침을 안내하는 한 페이지 사이트. 빨강, 흰색, 짙은 보라색 화면에 실제 앱 화면이 크게 보인다. 랜딩 페이지, 앱 소개 페이지.">
+<meta name="description" content="어떤 비즈니스든 필요한 플랫폼을 개발하고 운영하며 비즈니스 생태계를 만드는 회사입니다. 모두의 북마크, 멜로디스냅, 셈봇 주식계산기, 로우마스터를 운영합니다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="미디어커머스랩">
 <meta property="og:url" content="https://mediacommercelab.com/">
 <meta property="og:title" content="미디어커머스랩 | 비즈니스가 있는 곳에, 플랫폼을 놓다">
-<meta property="og:description" content="어떤 비즈니스든 필요한 플랫폼을 개발하고 운영합니다. 모두의 북마크, 멜로디스냅, 주식계산기, 로우마스터">
-<meta property="og:image" content="https://mediacommercelab.com/img/share.jpg">
+<meta property="og:description" content="어떤 비즈니스든 필요한 플랫폼을 개발하고 운영합니다. 모두의 북마크, 멜로디스냅, 셈봇 주식계산기, 로우마스터">
+<meta property="og:image" content="https://mediacommercelab.com/img/share.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,16 +45,20 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .ph{border-radius:34px;overflow:hidden;border:7px solid #0c0506;background:#0c0506;box-shadow:0 22px 44px #3a000580}
 .ph img{width:100%;border-radius:26px;padding-top:12px;background:#fff}
 .ph img[src*=melody]{background:#110d28}
+.ph img[src*=stock]{background:#0e1430}
 .stage .ph{position:absolute}
 .stage .a{left:0;top:2%;width:min(48%,272px);z-index:3}
 .stage .c{left:41%;top:17%;width:min(36%,206px);z-index:2}
 .stage .b{right:0;top:32%;width:min(32%,184px);z-index:1}
+.stage .bot{position:absolute;right:-5%;bottom:2%;width:min(24%,136px);z-index:4;filter:drop-shadow(0 12px 16px #3a000588)}
 
 .app{padding-block:clamp(56px,8vw,104px)}
 .row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:center}
 .row .ph{width:min(100%,320px);justify-self:center}
 .duo{position:relative;justify-self:center;width:min(100%,320px)}
 .pea{position:absolute;left:-104px;bottom:-22px;width:150px}
+.roma{position:absolute;left:-96px;bottom:-26px;width:166px;z-index:2;filter:drop-shadow(0 10px 14px #1e3a8a40)}
+.say{position:absolute;left:-132px;bottom:112px;z-index:3;background:#fff;border-radius:16px 16px 4px 16px;padding:11px 15px;font-weight:700;font-size:16px;line-height:1.4;box-shadow:0 10px 26px #1e3a8a40}
 .name{display:flex;align-items:center;gap:14px;font-weight:700;font-size:20px;margin-bottom:22px}
 .name img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px #0002}
 .lead{margin-top:16px;font-size:18px;color:var(--sub);max-width:34em}
@@ -113,11 +117,13 @@ dialog button{position:absolute;right:0;top:-54px;height:44px;padding:0 18px;bor
 footer{background:var(--red);color:#fff;font-size:15px}
 footer .in{border-top:1px solid #ffffff59;padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 26px}
 footer .in>:last-child{margin-left:auto}
+@media(max-width:1180px){.roma{left:-56px;width:140px}.say{left:-44px;bottom:92px}}
 @media(max-width:760px){
  h1{font-size:clamp(28px,9vw,46px)}
  .films{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.films .film:first-child{grid-column:1/-1}.films .film+.film::before{width:44px;height:44px;margin:-22px}.films .film+.film::after{margin:-8px 0 0 -4px;border-width:8px 0 8px 13px}
  .two .film::before{width:44px;height:44px;margin:-22px;left:calc(100% - 32px);top:calc(100% - 38px)}.two .film::after{margin:-8px 0 0 -4px;border-width:8px 0 8px 13px;left:calc(100% - 32px);top:calc(100% - 38px)}
  .duo{width:min(76%,290px)}.duo .ph{width:100%}.pea{left:-40px;bottom:-50px;width:92px}
+ .roma{left:-44px;bottom:-46px;width:112px}.say{left:-46px;bottom:44px;font-size:14px;padding:8px 12px}
  .top,.row,.row.even,.dark .row,.ask .in{grid-template-columns:minmax(0,1fr)}
  .top{padding-top:20px;gap:12px}
  .stage{height:clamp(330px,88vw,540px)}
@@ -141,7 +147,8 @@ footer .in>:last-child{margin-left:auto}
   <div class="stage">
    <div class="ph a"><img src="img/bookmark-home.webp" width="640" height="1179" alt="모두의 북마크 첫 화면. 저장한 링크가 종류별로 정리되어 있다"></div>
    <div class="ph c"><img src="img/melody-home.webp" width="640" height="1250" alt="멜로디스냅 첫 화면. 가운데 마이크 버튼을 눌러 노래를 찾는다"></div>
-   <div class="ph b"><img src="img/stock-home.webp" width="640" height="1138" alt="주식계산기 메뉴 화면. 수익률, 물타기, 목표가 계산기 등이 모여 있다"></div>
+   <div class="ph b"><img src="img/stock-main.webp" width="640" height="1152" alt="셈봇 주식계산기 첫 화면. 계산기 모음과 이번 달 손익이 나온다"></div>
+   <img class="bot" src="img/sembot.webp" width="520" height="585" alt="손을 흔드는 계산기 로봇 셈봇">
   </div>
  </div>
 </div></div>
@@ -190,13 +197,15 @@ footer .in>:last-child{margin-left:auto}
 </div></section>
 <section class="app" id="stock"><div class="in row even">
  <div>
-  <div class="name"><img src="img/stock-icon.webp" width="192" height="192" alt="">주식계산기</div>
-  <h2>물타기 평단가와 수익률을 바로 계산합니다</h2>
-  <p class="lead">보유 수량과 평단가, 추가로 살 가격을 넣으면 새 평단가가 나옵니다. 국내 주식과 미국 주식을 모두 계산할 수 있습니다.</p>
+  <div class="name"><img src="img/sembot-icon.webp" width="192" height="192" alt="">셈봇 주식계산기</div>
+  <h2>사기 전에, 계산부터</h2>
+  <p class="lead">계산기 로봇 셈봇과 함께 더 사면 평단이 얼마가 되는지 미리 봅니다. 국내 주식과 미국 주식을 모두 계산할 수 있습니다.</p>
   <ul>
-   <li><b>물타기</b><span>추가 매수 뒤의 평단가와 목표 수익률에 필요한 수량을 계산합니다.</span></li>
+   <li><b>물타기</b><span>새 평단을 계산하고, 원하는 평단까지 몇 주가 필요한지 알려 줍니다.</span></li>
    <li><b>수익률</b><span>수수료와 세금을 넣어 예상 수익을 미리 봅니다.</span></li>
-   <li><b>일일정산</b><span>날마다 번 금액과 잃은 금액을 일기처럼 적고 합계를 봅니다.</span></li>
+   <li><b>손익노트</b><span>날마다 번 금액과 잃은 금액을 적고 달력과 그래프로 봅니다.</span></li>
+   <li><b>내 종목 차트</b><span>내가 사고판 자리와 그날 손익을 차트에서 봅니다.</span></li>
+   <li><b>시장 히트맵</b><span>오른 종목과 내린 종목을 색으로 한눈에 봅니다.</span></li>
    <li><b>주식 뉴스</b><span>등록한 종목의 소식을 모아 봅니다.</span></li>
   </ul>
   <div class="get"><a href="https://play.google.com/store/apps/details?id=com.neovisioning.stockcalc">안드로이드 앱</a></div>
@@ -204,10 +213,10 @@ footer .in>:last-child{margin-left:auto}
  </div>
  <div>
   <div class="two">
-   <div class="ph"><img src="img/stock-home.webp" width="640" height="1138" alt="주식계산기 메뉴 화면"></div>
-   <a class="film" href="https://www.youtube.com/shorts/2dWbo-inKsE" data-v="2dWbo-inKsE" data-tall aria-label="60% 올라야 본전이라고? 물타기 전에 이것부터 영상 재생"><img src="img/short-stock.webp" width="480" height="853" loading="lazy" alt=""></a>
+   <div class="ph"><img src="img/stock-chart.webp" width="640" height="1152" alt="셈봇 주식계산기 내 종목 차트 화면. 사고판 자리와 그날 손익을 보여 준다"></div>
+   <a class="film" href="https://www.youtube.com/shorts/GtGCqle1wI8" data-v="GtGCqle1wI8" data-tall aria-label="물 탔는데 평단이 왜 그대로야? 영상 재생"><img src="img/short-sembot.webp" width="480" height="853" loading="lazy" alt=""></a>
   </div>
-  <p class="more">영상 속 앱 화면과 목표 평단 계산은 곧 나올 업데이트입니다. 등장인물은 AI로 만든 가상 인물입니다. <a href="https://www.youtube.com/@stockcalc-kr">유튜브 채널</a></p>
+  <p class="more">영상 목소리는 AI로 만들었습니다. <a href="https://www.youtube.com/@stockcalc-kr">유튜브 채널</a></p>
  </div>
 </div></section>
 <section class="app law" id="law"><div class="in">
@@ -238,7 +247,7 @@ footer .in>:last-child{margin-left:auto}
    <div class="get"><a href="https://app.lawmaster-ai.com/self/rehab">개인용 시작하기</a></div>
    <p class="note">지금은 웹에서 쓸 수 있고 앱은 준비 중입니다. 로우마스터는 법원 서식 작성을 돕는 도구이며 사건을 대신 맡지 않습니다.</p>
   </div>
-  <div class="ph"><img src="img/law-self.webp" width="640" height="1136" loading="lazy" alt="나 혼자 개인회생 화면. 예시 인물의 다음 법원 기일과 월 변제금 계산 결과가 보인다"></div>
+  <div class="duo"><div class="ph"><img src="img/law-self.webp" width="640" height="1136" loading="lazy" alt="나 혼자 개인회생 화면. 예시 인물의 다음 법원 기일과 월 변제금 계산 결과가 보인다"></div><div class="say">어디서 떼는 서류인지<br>알려 드려요</div><img class="roma" src="img/law-roma.svg" width="420" height="312" loading="lazy" alt="손을 흔드는 부엉이 로마"></div>
  </div>
 </div></section>
 </main>
@@ -249,7 +258,7 @@ footer .in>:last-child{margin-left:auto}
 <footer><div class="in">
  <a href="https://appdison76.github.io/allbookmark/privacy/">모두의 북마크 개인정보처리방침</a>
  <a href="/privacy/melodysnap/">멜로디스냅 개인정보처리방침</a>
- <a href="https://gist.githubusercontent.com/appdison76/f16291411f7ce46ade792ae37fd8c113/raw/7eef4026a7430f5eb6353d7714763ee837de9744/gistfile1.txt">주식계산기 개인정보처리방침</a>
+ <a href="https://gist.githubusercontent.com/appdison76/f16291411f7ce46ade792ae37fd8c113/raw/7eef4026a7430f5eb6353d7714763ee837de9744/gistfile1.txt">셈봇 주식계산기 개인정보처리방침</a>
  <a href="https://app.lawmaster-ai.com/privacy">로우마스터 개인정보처리방침</a>
  <span>운영 소프트워크 · © 2026 미디어커머스랩</span>
 </div></footer>
