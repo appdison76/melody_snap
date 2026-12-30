@@ -23,6 +23,7 @@ import InlineNativeAd from '../components/InlineNativeAd';
 import { cancelAppOpenAd } from '../services/appOpenAdService';
 import { countUse, useRemoteSettings } from '../services/remoteSettings';
 import { noteSongFound, askReviewIfDue } from '../services/reviewAsk';
+import { setListening } from '../services/updateCheck';
 import NoticeBand from '../components/NoticeBand';
 import { C } from '../theme';
 import { Screen, AppHeader, IconButton, PillButton, GlowRing, SoundBars } from '../components/ui';
@@ -540,6 +541,11 @@ export default function MusicRecognitionScreen({ navigation }) {
     } else {
       pulseAnim.setValue(1);
     }
+  }, [isRecognizing]);
+
+  // 듣는 중에는 업데이트 화면으로 가리지 않게 알려 준다
+  useEffect(() => {
+    setListening(isRecognizing);
   }, [isRecognizing]);
 
   // 듣고 있는 시간(초) — 언제 끝날지는 정해져 있지 않아 올라가는 숫자로 보여준다

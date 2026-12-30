@@ -19,6 +19,7 @@
     "buffer": "^6.0.3",
     "expo": "~54.0.33",
     "expo-acrcloud-module": "file:./packages/expo-acrcloud-module",
+    "expo-app-update-module": "file:./packages/expo-app-update-module",
     "expo-av": "~16.0.8",
     "expo-clipboard": "~8.0.8",
     "expo-constants": "^18.0.12",

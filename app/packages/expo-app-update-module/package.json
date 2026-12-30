@@ -1,0 +1,13 @@
+{
+  "name": "expo-app-update-module",
+  "version": "1.0.0",
+  "description": "Google Play in-app update (immediate) for Melody Snap",
+  "main": "index.js",
+  "license": "MIT",
+  "peerDependencies": {
+    "expo": "*"
+  },
+  "dependencies": {
+    "expo-modules-core": "*"
+  }
+}
