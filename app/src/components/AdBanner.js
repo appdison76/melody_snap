@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
+import { useRemoteSettings } from '../services/remoteSettings';
 
 const BANNER_UNIT_ID = 'ca-app-pub-2041836899811349/9078755840';
 
 export default function AdBanner({ style }) {
   const [adFailed, setAdFailed] = useState(false);
+  const { ads } = useRemoteSettings();
 
-  if (adFailed) {
+  if (!ads.inline || adFailed) {
     return null;
   }
 

@@ -10,6 +10,7 @@ import {
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../locales/translations';
 import { C } from '../theme';
+import { useRemoteSettings } from '../services/remoteSettings';
 
 /** AdMob 네이티브 광고 — 가져오기 목록 푸터, 음악 찾기 인식 직후 등 */
 const NATIVE_AD_UNIT_ID = 'ca-app-pub-2041836899811349/4052796815';
@@ -29,8 +30,10 @@ export default function InlineNativeAd({ style, flushHorizontal = false }) {
   const t = translations[currentLanguage] || translations.ko;
   const [nativeAd, setNativeAd] = useState(null);
   const [failed, setFailed] = useState(false);
+  const enabled = useRemoteSettings().ads.inline; // 콘솔에서 끌 수 있다
 
   useEffect(() => {
+    if (!enabled) return undefined;
     let cancelled = false;
     let adInstance = null;
 
@@ -54,11 +57,12 @@ export default function InlineNativeAd({ style, flushHorizontal = false }) {
       cancelled = true;
       if (adInstance) {
         adInstance.destroy();
+        setNativeAd(null);
       }
     };
-  }, []);
+  }, [enabled]);
 
-  if (failed || !nativeAd) {
+  if (!enabled || failed || !nativeAd) {
     return null;
   }
 

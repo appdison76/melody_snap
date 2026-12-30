@@ -20,8 +20,9 @@ import * as Clipboard from 'expo-clipboard';
 import { C } from '../theme';
 import { Screen, AppHeader, IconButton, PillButton, GlowRing } from '../components/ui';
 import { useLanguage } from '../contexts/LanguageContext';
+import { addFavoriteWithGroup } from '../components/FavoriteGroupSheet';
 import { translations } from '../locales/translations';
-import { addFavorite, removeFavorite, getFavorites, initDatabase } from '../services/database';
+import { removeFavorite, getFavorites, initDatabase } from '../services/database';
 import { openLinkDownWithFlag } from '../config/api';
 import { normalizeYoutubeUrlInput, fetchVideoInfoByUrl } from '../services/searchService';
 import { normalizeYoutubeNavigationUrl, stripNavigationTimestampBust } from '../utils/youtubeShare';
@@ -343,7 +344,7 @@ export default function ImportScreen({ navigation, route }) {
           return next;
         });
       } else {
-        await addFavorite({
+        const saved = await addFavoriteWithGroup({
           id: item.id,
           title: item.title,
           url: item.url,
@@ -351,6 +352,7 @@ export default function ImportScreen({ navigation, route }) {
           author: item.author,
           authorUrl: item.authorUrl || '',
         });
+        if (!saved) return;
         setFavorites((prev) => new Set(prev).add(item.id));
       }
     } catch (e) {

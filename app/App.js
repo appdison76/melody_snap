@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Platform, Linking, NativeEventEmitter, AppState, Alert, PermissionsAndroid } from 'react-native';
 import { requireOptionalNativeModule } from 'expo-modules-core';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
+import FavoriteGroupSheet from './src/components/FavoriteGroupSheet';
 import { initDatabase } from './src/services/database';
+import { startRemoteSettings } from './src/services/remoteSettings';
 import { LanguageProvider } from './src/contexts/LanguageContext';
 import { texts, getTextLanguage } from './src/locales/current';
 import Constants from 'expo-constants';
@@ -46,6 +49,7 @@ export default function App() {
 
   // 데이터베이스 초기화
   useEffect(() => {
+    startRemoteSettings(); // 콘솔에서 정한 광고·공지 값
     initDatabase().catch(error => {
       console.error('[App] Database initialization error:', error);
     });
@@ -312,8 +316,11 @@ export default function App() {
   }
 
   return (
-    <LanguageProvider>
-      <AppNavigator initialUrl={initialUrl} />
-    </LanguageProvider>
+    <SafeAreaProvider>
+      <LanguageProvider>
+        <AppNavigator initialUrl={initialUrl} />
+        <FavoriteGroupSheet />
+      </LanguageProvider>
+    </SafeAreaProvider>
   );
 }
