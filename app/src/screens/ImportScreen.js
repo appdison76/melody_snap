@@ -23,6 +23,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { addFavoriteWithGroup } from '../components/FavoriteGroupSheet';
 import { translations } from '../locales/translations';
 import { removeFavorite, getFavorites, initDatabase } from '../services/database';
+import { noteUse } from '../services/usage';
 import { openLinkDownWithFlag } from '../config/api';
 import { normalizeYoutubeUrlInput, fetchVideoInfoByUrl } from '../services/searchService';
 import { normalizeYoutubeNavigationUrl, stripNavigationTimestampBust } from '../utils/youtubeShare';
@@ -228,6 +229,7 @@ export default function ImportScreen({ navigation, route }) {
 
   const handleSearch = () => {
     if (query.trim() === '') return;
+    noteUse('link');
     handleSearchWithUrl(query);
   };
 
@@ -253,6 +255,7 @@ export default function ImportScreen({ navigation, route }) {
       }
       setQuery(trimmed);
       if (/(youtube\.com|youtu\.be)/i.test(trimmed)) {
+        noteUse('link');
         setTimeout(() => handleSearchWithUrl(trimmed), 50);
       } else {
         textInputRef.current?.focus();
@@ -288,6 +291,7 @@ export default function ImportScreen({ navigation, route }) {
   }, [t]);
 
   const openVideoInYoutubeApp = useCallback(async (item) => {
+    noteUse('listen');
     const videoUrl = item.url || `https://www.youtube.com/watch?v=${item.id}`;
     if (!videoUrl) {
       Alert.alert(t.error, t.videoUrlNotFound);

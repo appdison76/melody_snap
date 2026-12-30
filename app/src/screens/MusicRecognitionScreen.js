@@ -21,7 +21,8 @@ import { Audio } from 'expo-av';
 import AdBanner from '../components/AdBanner';
 import InlineNativeAd from '../components/InlineNativeAd';
 import { cancelAppOpenAd } from '../services/appOpenAdService';
-import { countUse, useRemoteSettings } from '../services/remoteSettings';
+import { useRemoteSettings } from '../services/remoteSettings';
+import { countUse, noteUse } from '../services/usage';
 import { noteSongFound, askReviewIfDue } from '../services/reviewAsk';
 import { setListening } from '../services/updateCheck';
 import NoticeBand from '../components/NoticeBand';
@@ -245,7 +246,7 @@ export default function MusicRecognitionScreen({ navigation }) {
           setRecognitionResult(newResult);
           setRecognitionError(null); // 인식 성공 시 에러 메시지 초기화
           const foundSong = keepFoundSong(newResult);
-          countUse('find-ok');
+          countUse('find-ok', newResult.similar);
           
           console.log('[MusicRecognitionScreen] ✅ State updated - UI should refresh now');
           
@@ -1100,6 +1101,7 @@ export default function MusicRecognitionScreen({ navigation }) {
 
   // 유튜브에서 재생
   const handleOpenVideo = async (item) => {
+    noteUse('listen');
     try {
       const videoUrl = `https://www.youtube.com/watch?v=${item.id}`;
       console.log('[MusicRecognitionScreen] Opening video URL:', videoUrl);

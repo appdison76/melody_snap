@@ -18,6 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { searchVideos, getAutocomplete } from '../services/searchService';
 import { removeFavorite, isFavorite, initDatabase } from '../services/database';
+import { noteUse } from '../services/usage';
 import { openLinkDownWithFlag } from '../config/api';
 import AdBanner from '../components/AdBanner';
 import InlineNativeAd from '../components/InlineNativeAd';
@@ -260,6 +261,7 @@ export default function VideoSearchScreen({ navigation, route }) {
       return;
     }
 
+    noteUse('search');
     // 자동완성 숨기기
     Keyboard.dismiss();
     searchedQueryRef.current = searchQuery.trim();
@@ -341,6 +343,7 @@ export default function VideoSearchScreen({ navigation, route }) {
 
   // 영상 열기
   const openVideo = useCallback(async (item) => {
+    noteUse('listen');
     if (!item.url) {
       Alert.alert(t.error, t.videoUrlNotFound);
       return;

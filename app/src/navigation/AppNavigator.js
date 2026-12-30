@@ -13,6 +13,7 @@ import { C } from '../theme';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../locales/translations';
 import { extractYoutubeUrlFromShare, normalizeYoutubeNavigationUrl } from '../utils/youtubeShare';
+import { noteUse } from '../services/usage';
 
 const navTheme = {
   ...DarkTheme,
@@ -135,6 +136,7 @@ export default function AppNavigator({ initialUrl }) {
           if (!urlToNavigate) {
             console.log('[AppNavigator] No URL after normalize/extract');
           } else {
+            noteUse('link'); // 다른 앱에서 공유한 링크
             const newTimestamp = Date.now();
             const newParams = { url: urlToNavigate, timestamp: newTimestamp, forceUpdate: true };
             navigationRef.current?.dispatch(

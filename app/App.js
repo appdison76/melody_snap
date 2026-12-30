@@ -8,6 +8,7 @@ import UpdateRequired from './src/components/UpdateRequired';
 import { initDatabase } from './src/services/database';
 import { startRemoteSettings } from './src/services/remoteSettings';
 import { checkUpdate } from './src/services/updateCheck';
+import { startUsage } from './src/services/usage';
 import { LanguageProvider } from './src/contexts/LanguageContext';
 import {
   appendTimestampQuery,
@@ -45,6 +46,8 @@ const isValidYouTubeUrl = (url) => {
 
 export default function App() {
   const [initialUrl, setInitialUrl] = useState(null);
+
+  useEffect(startUsage, []); // 사용 통계
 
   // 데이터베이스 초기화
   useEffect(() => {
