@@ -18,6 +18,7 @@ import { Screen, AppHeader, PillButton } from '../components/ui';
 import { translations } from '../locales/translations';
 import InlineNativeAd from '../components/InlineNativeAd';
 import { exportData, pickAndImport } from '../services/exportImportService';
+import { openStorePage } from '../services/reviewAsk';
 
 // 설정 화면 전용 언어별 fallback (translations 로드 문제 시 사용)
 const SETTINGS_FALLBACK = {
@@ -117,6 +118,11 @@ export default function SettingsScreen({ navigation }) {
         >
           <Ionicons name="download-outline" size={22} color={C.accent} />
           <Text style={styles.menuLabel}>{t.importData ?? '데이터 가져오기'}</Text>
+          <Ionicons name="chevron-forward" size={20} color={C.sub} />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.menuRow} onPress={openStorePage} activeOpacity={0.7}>
+          <Ionicons name="star-outline" size={22} color={C.accent} />
+          <Text style={styles.menuLabel}>{t.rateApp ?? '별점 남기기'}</Text>
           <Ionicons name="chevron-forward" size={20} color={C.sub} />
         </TouchableOpacity>
         <TouchableOpacity
