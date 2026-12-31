@@ -13,6 +13,7 @@ const localPackages = [
   'expo-acrcloud-module',
   'expo-media-session-module',
   'expo-media-store-module',
+  'expo-music-player-module',
   'expo-shazam-module',
   'expo-share-url-module',
 ];

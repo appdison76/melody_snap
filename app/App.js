@@ -10,6 +10,7 @@ import { startRemoteSettings } from './src/services/remoteSettings';
 import { checkUpdate } from './src/services/updateCheck';
 import { startUsage } from './src/services/usage';
 import { LanguageProvider } from './src/contexts/LanguageContext';
+import SaveToast from './src/components/SaveToast';
 import {
   appendTimestampQuery,
   extractYoutubeUrlFromShare,
@@ -225,6 +226,7 @@ export default function App() {
     <SafeAreaProvider>
       <LanguageProvider>
         <AppNavigator initialUrl={initialUrl} />
+        <SaveToast />
         <FavoriteGroupSheet />
         <UpdateRequired />
       </LanguageProvider>

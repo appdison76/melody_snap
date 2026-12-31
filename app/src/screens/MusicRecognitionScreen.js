@@ -28,6 +28,7 @@ import { setListening } from '../services/updateCheck';
 import NoticeBand from '../components/NoticeBand';
 import SongActions from '../components/SongActions';
 import { listenTo } from '../services/listenApps';
+import { pausePlayer } from '../services/player';
 import { C } from '../theme';
 import { Screen, AppHeader, IconButton, PillButton, GlowRing, SoundBars } from '../components/ui';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -56,7 +57,7 @@ const keepFoundSong = (song) => {
   });
 };
 
-export default function MusicRecognitionScreen({ navigation }) {
+export default function MusicRecognitionScreen({ navigation, route }) {
   const { currentLanguage } = useLanguage();
   const t = translations[currentLanguage] || translations.ko || {};
   const adEvery = useRemoteSettings().ads.listEvery;
@@ -702,6 +703,7 @@ export default function MusicRecognitionScreen({ navigation }) {
   // 음악 인식 시작
   const startRecognition = async () => {
     cancelAppOpenAd();
+    pausePlayer(); // 앱에서 틀어 둔 노래가 찾는 소리에 섞이지 않게
     setRecognitionError(null);
     countUse('find-start');
     try {
@@ -1200,6 +1202,12 @@ export default function MusicRecognitionScreen({ navigation }) {
     clearResult();
     startRecognition();
   };
+
+  // 홈 화면의 「이 노래 뭐지?」 위젯으로 열렸으면 바로 듣기 시작한다
+  const findAt = route.params?.findAt;
+  useEffect(() => {
+    if (findAt && !isRecognizing) findAgain();
+  }, [findAt]);
 
   // 듣는 중에 직접 중지
   const handleStopPress = () => {

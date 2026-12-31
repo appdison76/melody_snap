@@ -51,6 +51,12 @@ const getDatabase = async () => {
             FOREIGN KEY (pin_id) REFERENCES pins(pin_id) ON DELETE CASCADE
           );
           
+          CREATE TABLE IF NOT EXISTS song_names (
+            song TEXT PRIMARY KEY,
+            title TEXT NOT NULL,
+            artist TEXT NOT NULL DEFAULT ''
+          );
+          
           CREATE TABLE IF NOT EXISTS found_songs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
@@ -398,4 +404,16 @@ export const deleteFoundSong = async (id) => {
 export const clearFoundSongs = async () => {
   const database = await getDatabase();
   await database.runAsync('DELETE FROM found_songs');
+};
+
+// ── 직접 고친 노래 이름. song = 영상 번호, 없으면 파일 주소 ──
+
+export const setSongName = async (song, title, artist) => {
+  const database = await getDatabase();
+  await database.runAsync('INSERT OR REPLACE INTO song_names (song, title, artist) VALUES (?, ?, ?)', [song, title, artist]);
+};
+
+export const getSongNames = async () => {
+  const database = await getDatabase();
+  return database.getAllAsync('SELECT song, title, artist FROM song_names');
 };

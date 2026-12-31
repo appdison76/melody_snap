@@ -35,6 +35,7 @@
     "expo-media-session-module": "file:./packages/expo-media-session-module",
     "expo-media-store-module": "file:./packages/expo-media-store-module",
     "expo-notifications": "~0.32.16",
+    "expo-music-player-module": "file:./packages/expo-music-player-module",
     "expo-share-url-module": "file:./packages/expo-share-url-module",
     "expo-sharing": "^14.0.8",
     "expo-shazam-module": "file:./packages/expo-shazam-module",

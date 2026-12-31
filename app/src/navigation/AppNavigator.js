@@ -1,11 +1,17 @@
 import React from 'react';
+import { Alert } from 'react-native';
 import { NavigationContainer, CommonActions, DarkTheme } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { BottomTabBar, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import VideoSearchScreen from '../screens/VideoSearchScreen';
 import ImportScreen from '../screens/ImportScreen';
+import MyMusicScreen from '../screens/MyMusicScreen';
+import PlayerScreen from '../screens/PlayerScreen';
+import ToneScreen from '../screens/ToneScreen';
+import SongGroupScreen from '../screens/SongGroupScreen';
+import MiniPlayer, { withMiniPlayer } from '../components/MiniPlayer';
 import MusicRecognitionScreen from '../screens/MusicRecognitionScreen';
 import SettingsScreen from '../screens/SettingsScreen';
 import FoundSongsScreen from '../screens/FoundSongsScreen';
@@ -13,6 +19,8 @@ import { C } from '../theme';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../locales/translations';
 import { extractYoutubeUrlFromShare, normalizeYoutubeNavigationUrl } from '../utils/youtubeShare';
+import { onOpenedMusic } from '../services/openedMusic';
+import { onFindWidget } from '../services/player';
 import { noteUse } from '../services/usage';
 
 const navTheme = {
@@ -22,6 +30,17 @@ const navTheme = {
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
+
+const Settings = withMiniPlayer(SettingsScreen);
+const FoundSongs = withMiniPlayer(FoundSongsScreen);
+const SongGroup = withMiniPlayer(SongGroupScreen);
+
+const renderTabBar = (props) => (
+  <>
+    <MiniPlayer />
+    <BottomTabBar {...props} />
+  </>
+);
 
 function MainTabs() {
   const { currentLanguage } = useLanguage();
@@ -33,6 +52,8 @@ function MainTabs() {
         return t.tabSearch;
       case 'Import':
         return t.tabImport;
+      case 'MyMusic':
+        return t.tabMyFiles;
       case 'Favorites':
         return t.tabFavorites;
       case 'MusicRecognition':
@@ -44,6 +65,7 @@ function MainTabs() {
   
   return (
     <Tab.Navigator
+      tabBar={renderTabBar}
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
@@ -52,6 +74,8 @@ function MainTabs() {
             iconName = focused ? 'search' : 'search-outline';
           } else if (route.name === 'Import') {
             iconName = focused ? 'link' : 'link-outline';
+          } else if (route.name === 'MyMusic') {
+            iconName = focused ? 'headset' : 'headset-outline';
           } else if (route.name === 'Favorites') {
             iconName = focused ? 'star' : 'star-outline';
           } else if (route.name === 'MusicRecognition') {
@@ -64,7 +88,7 @@ function MainTabs() {
         tabBarActiveTintColor: C.accent,
         tabBarInactiveTintColor: C.sub,
         tabBarStyle: { backgroundColor: C.bar, borderTopColor: C.line },
-        tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
         headerShown: false, // 커스텀 헤더 사용
       })}
     >
@@ -81,6 +105,10 @@ function MainTabs() {
         component={ImportScreen}
       />
       <Tab.Screen 
+        name="MyMusic" 
+        component={MyMusicScreen}
+      />
+      <Tab.Screen 
         name="Favorites" 
         component={FavoritesScreen}
       />
@@ -89,6 +117,9 @@ function MainTabs() {
 }
 
 export default function AppNavigator({ initialUrl }) {
+  const { currentLanguage } = useLanguage();
+  const t = React.useRef(null);
+  t.current = translations[currentLanguage] || translations.ko;
   const navigationRef = React.useRef();
   const [isReady, setIsReady] = React.useState(false);
   const lastProcessedUrl = React.useRef(null);
@@ -158,6 +189,17 @@ export default function AppNavigator({ initialUrl }) {
     }
   }, [isReady, initialUrl]);
 
+  React.useEffect(() => {
+    if (!isReady) return undefined;
+    return onFindWidget(() => navigationRef.current?.navigate('Main', { screen: 'MusicRecognition', params: { findAt: Date.now() } }));
+  }, [isReady]);
+
+  // 다른 앱에서 음악 파일을 열거나 공유했을 때
+  React.useEffect(() => {
+    if (!isReady) return undefined;
+    return onOpenedMusic(() => navigationRef.current?.navigate('Player'), () => Alert.alert(t.current.notice, t.current.openedFailed));
+  }, [isReady]);
+
   return (
     <NavigationContainer
       ref={navigationRef}
@@ -175,12 +217,15 @@ export default function AppNavigator({ initialUrl }) {
         />
         <Stack.Screen 
           name="Settings" 
-          component={SettingsScreen}
+          component={Settings}
         />
         <Stack.Screen 
           name="FoundSongs" 
-          component={FoundSongsScreen}
+          component={FoundSongs}
         />
+        <Stack.Screen name="SongGroup" component={SongGroup} />
+        <Stack.Screen name="Tone" component={ToneScreen} />
+        <Stack.Screen name="Player" component={PlayerScreen} options={{ animation: 'slide_from_bottom' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

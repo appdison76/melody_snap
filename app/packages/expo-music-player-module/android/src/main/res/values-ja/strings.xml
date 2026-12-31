@@ -1,0 +1,22 @@
+<resources>
+  <string name="music_player_shuffle">シャッフル</string>
+  <string name="music_player_repeat">リピート</string>
+  <string name="music_player_play">再生</string>
+  <string name="music_player_pause">一時停止</string>
+  <string name="music_player_previous">前の曲</string>
+  <string name="music_player_next">次の曲</string>
+  <string name="music_player_widget_name">再生</string>
+  <string name="music_player_widget_about">ホーム画面ですぐ聴いて、曲送りもできます</string>
+  <string name="music_player_widget_empty">曲を再生するとここに表示されます</string>
+  <string name="music_player_find_title">この曲なに？</string>
+  <string name="music_player_find_hint">タップですぐ検索</string>
+  <string name="music_player_lists">プレイリスト</string>
+  <string name="music_player_songs">曲</string>
+  <string name="music_player_artists">歌手</string>
+  <string name="music_player_albums">アルバム</string>
+  <string name="music_player_count">%d曲</string>
+  <string name="music_player_most">よく聴く曲</string>
+  <string name="music_player_recent">最近聴いた曲</string>
+  <string name="music_player_added">最近追加した曲</string>
+  <string name="music_player_forgotten">しばらく聴いていない曲</string>
+</resources>
