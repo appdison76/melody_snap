@@ -26,6 +26,8 @@ import { countUse, noteUse } from '../services/usage';
 import { noteSongFound, askReviewIfDue } from '../services/reviewAsk';
 import { setListening } from '../services/updateCheck';
 import NoticeBand from '../components/NoticeBand';
+import SongActions from '../components/SongActions';
+import { listenTo } from '../services/listenApps';
 import { C } from '../theme';
 import { Screen, AppHeader, IconButton, PillButton, GlowRing, SoundBars } from '../components/ui';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -1099,7 +1101,17 @@ export default function MusicRecognitionScreen({ navigation }) {
     return navigation.addListener('focus', loadFavorites);
   }, [navigation]);
 
-  // 유튜브에서 재생
+  // 고른 앱에서 찾은 노래 듣기
+  const handlePlaySong = async () => {
+    try {
+      await listenTo(foundSong);
+    } catch (error) {
+      console.error('[MusicRecognitionScreen] Error playing song:', error);
+      Alert.alert(t.error || '오류', t.cannotOpenVideo);
+    }
+  };
+
+  // 「다른 영상」은 그 영상을 고른 것이라 늘 유튜브로 연다
   const handleOpenVideo = async (item) => {
     noteUse('listen');
     try {
@@ -1202,6 +1214,7 @@ export default function MusicRecognitionScreen({ navigation }) {
   };
 
   const mainVideo = youtubeResults[0];
+  const foundSong = { title: recognitionResult?.title, artist: recognitionResult?.artist, videoId: mainVideo?.id };
   const showResult = !!recognitionResult && !isRecognizing;
 
   // 화면이 바뀌면(처음·듣는 중·결과) 맨 위부터 보여준다
@@ -1324,7 +1337,7 @@ export default function MusicRecognitionScreen({ navigation }) {
 
             {mainVideo && (
               <View style={styles.actions}>
-                <PillButton primary icon="play" title={t.play} style={styles.flex1} onPress={() => handleOpenVideo(mainVideo)} />
+                <PillButton primary icon="play" title={t.play} style={styles.flex1} onPress={handlePlaySong} />
                 <PillButton icon="open-outline" title={t.viewDetails || '자세히'} style={styles.flex1} onPress={() => handleViewDetails(mainVideo)} />
                 <IconButton
                   icon={favorites.has(mainVideo.id) ? 'star' : 'star-outline'}
@@ -1336,6 +1349,7 @@ export default function MusicRecognitionScreen({ navigation }) {
                 />
               </View>
             )}
+            {!loadingYoutube && <SongActions song={foundSong} style={styles.songActions} />}
             {/* 인식된 곡 아래 네이티브 광고 */}
             <InlineNativeAd flushHorizontal style={{ marginTop: 16 }} />
           </View>
@@ -1443,6 +1457,7 @@ const styles = StyleSheet.create({
   songArtist: { marginTop: 4, fontSize: 16, color: C.text, textAlign: 'center' },
   songAlbum: { marginTop: 3, fontSize: 14, color: C.sub, textAlign: 'center' },
   actions: { flexDirection: 'row', alignSelf: 'stretch', gap: 8, marginTop: 20 },
+  songActions: { marginTop: 10 },
   starButton: { width: 52, height: 52, borderWidth: 1, borderColor: C.line, borderRadius: 26, backgroundColor: C.card },
   loadingArea: { alignItems: 'center', marginTop: 24 },
   loadingText: { marginTop: 12, fontSize: 14, color: C.sub, textAlign: 'center' },
