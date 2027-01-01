@@ -11,6 +11,7 @@ import MyMusicScreen from '../screens/MyMusicScreen';
 import PlayerScreen from '../screens/PlayerScreen';
 import ToneScreen from '../screens/ToneScreen';
 import SongGroupScreen from '../screens/SongGroupScreen';
+import ImportPlaylistsScreen from '../screens/ImportPlaylistsScreen';
 import MiniPlayer, { withMiniPlayer } from '../components/MiniPlayer';
 import MusicRecognitionScreen from '../screens/MusicRecognitionScreen';
 import SettingsScreen from '../screens/SettingsScreen';
@@ -34,6 +35,7 @@ const Stack = createNativeStackNavigator();
 const Settings = withMiniPlayer(SettingsScreen);
 const FoundSongs = withMiniPlayer(FoundSongsScreen);
 const SongGroup = withMiniPlayer(SongGroupScreen);
+const ImportPlaylists = withMiniPlayer(ImportPlaylistsScreen);
 
 const renderTabBar = (props) => (
   <>
@@ -224,6 +226,7 @@ export default function AppNavigator({ initialUrl }) {
           component={FoundSongs}
         />
         <Stack.Screen name="SongGroup" component={SongGroup} />
+        <Stack.Screen name="ImportPlaylists" component={ImportPlaylists} />
         <Stack.Screen name="Tone" component={ToneScreen} />
         <Stack.Screen name="Player" component={PlayerScreen} options={{ animation: 'slide_from_bottom' }} />
       </Stack.Navigator>

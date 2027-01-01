@@ -12,12 +12,12 @@ import { translations } from '../locales/translations';
 import { saveFileToDevice, sendFile } from '../services/savedFiles';
 import { isForeignSong, openLyrics } from '../services/lyrics';
 import { deleteSong, refreshLibrary } from '../services/musicLibrary';
-import { addToQueue, removeFromPlayer } from '../services/player';
+import { addToQueue } from '../services/player';
 import { openInSamsungMusic, useSamsungMusic } from '../services/samsungMusic';
 import { shareSong } from '../services/shareSong';
 
-/** 노래의 ⋮ 메뉴. song 이 있으면 열린다. */
-export default function SongMenu({ song, onClose }) {
+/** 노래의 ⋮ 메뉴. song 이 있으면 열린다. onPick = 이 노래부터 여러 개 고르기 */
+export default function SongMenu({ song, onClose, onPick }) {
   const { currentLanguage } = useLanguage();
   const t = translations[currentLanguage] || translations.ko;
   const hasSamsungMusic = useSamsungMusic();
@@ -37,7 +37,6 @@ export default function SongMenu({ song, onClose }) {
 
   const remove = (withPhone) => async () => {
     try {
-      await removeFromPlayer(song.id);
       await deleteSong(song, withPhone);
     } catch (error) {
       console.error('[SongMenu] delete', error);
@@ -70,6 +69,7 @@ export default function SongMenu({ song, onClose }) {
     { icon: 'play-skip-forward-outline', label: t.playNext, onPress: enqueue(true) },
     { icon: 'list-outline', label: t.playLast, onPress: enqueue(false) },
     { icon: 'add-circle-outline', label: t.addToPlaylist, onPress: () => { onClose(); setPicking(song); } },
+    onPick && { icon: 'checkmark-circle-outline', label: t.pickMany, onPress: () => { onClose(); onPick(); } },
     { icon: 'document-text-outline', label: t.lyrics, onPress: run(() => openLyrics(song, currentLanguage)) },
     isForeignSong(song, currentLanguage) && { icon: 'language-outline', label: t.lyricsTranslated, onPress: run(() => openLyrics(song, currentLanguage, true)) },
     { icon: 'share-social-outline', label: t.shareSongMenu, onPress: run(() => shareSong(song, t)) },

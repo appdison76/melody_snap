@@ -1,9 +1,11 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, FlatList, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AdBanner from './AdBanner';
 import SongMenu from './SongMenu';
 import SongRow from './SongRow';
+import SongPickBar from './SongPickBar';
 import { PillButton } from './ui';
 import { playSongs, usePlayer } from '../services/player';
 
@@ -21,9 +23,10 @@ export function PlayButtons({ songs, t, style }) {
   );
 }
 
-/** 노래 목록. 누르면 그 노래부터 이 목록을 차례로 틀고 재생 화면을 연다. ranked = 순위와 들은 횟수 */
-export default function SongList({ songs, t, header, empty, showSource, ads, ranked }) {
+/** 노래 목록. 누르면 그 노래부터 이 목록을 차례로 틀고 재생 화면을 연다. ranked = 순위와 들은 횟수. pick = 여러 개 고르기(usePick). playlistId = 재생목록 화면이면 그 번호. atBottom = 아래에 탭이 없는 화면 */
+export default function SongList({ songs, t, header, empty, showSource, ads, ranked, pick, playlistId, atBottom }) {
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
   const { track } = usePlayer();
   const [menuSong, setMenuSong] = useState(null);
 
@@ -43,20 +46,23 @@ export default function SongList({ songs, t, header, empty, showSource, ads, ran
         keyExtractor={(item) => item.id}
         renderItem={({ item, index }) => (item.ad
           ? <AdBanner style={styles.ad} />
-          : <SongRow song={item} t={t} playing={track?.id === item.id} showSource={showSource} rank={ranked && index + 1} note={ranked ? t.timesPlayed.replace('{n}', item.plays) : null} onPress={open} onMore={setMenuSong} />)}
-        ListHeaderComponent={header}
+          : <SongRow song={item} t={t} playing={track?.id === item.id} showSource={showSource} rank={ranked && index + 1} note={ranked ? t.timesPlayed.replace('{n}', item.plays) : null} onPress={pick?.on ? pick.toggle : open} onMore={setMenuSong} onLong={pick ? (pick.on ? pick.toggle : pick.start) : setMenuSong} picked={pick?.on ? pick.has(item) : undefined} />)}
+        // 고르는 동안 위쪽의 모두 듣기를 누르면 고른 것이 아니라 전체가 나온다
+        ListHeaderComponent={header && pick ? <View style={pick.on && styles.off} pointerEvents={pick.on ? 'none' : 'auto'}>{header}</View> : header}
         ListEmptyComponent={empty}
         initialNumToRender={12}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.list}
       />
-      <SongMenu song={menuSong} onClose={() => setMenuSong(null)} />
+      {pick?.on ? <SongPickBar pick={pick} playlistId={playlistId} t={t} style={atBottom && !track && { paddingBottom: insets.bottom }} /> : null}
+      <SongMenu song={menuSong} onClose={() => setMenuSong(null)} onPick={pick && (() => pick.start(menuSong))} />
     </>
   );
 }
 
 const styles = StyleSheet.create({
   list: { paddingBottom: 24 },
+  off: { opacity: 0.35 },
   ad: { marginVertical: 10 },
   buttons: { flexDirection: 'row', gap: 10, paddingHorizontal: 20 },
   button: { flex: 1 },
