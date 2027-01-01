@@ -75,6 +75,7 @@ li b{color:var(--red)}
 .film::before{content:"";position:absolute;left:50%;top:62%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff;box-shadow:0 6px 20px #0007}
 .film::after{content:"";position:absolute;left:50%;top:62%;margin:-11px 0 0 -6px;border:solid #0000;border-width:11px 0 11px 18px;border-left-color:var(--red)}
 .film:hover::before{background:var(--gold)}
+.intro{margin-bottom:20px;box-shadow:0 18px 50px #0003}.intro+.two{max-width:480px;margin-inline:auto}
 .row.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .two .ph,.two .film{width:100%;aspect-ratio:1/1.8}.two .ph{border-radius:28px}.two .ph img{height:100%;object-fit:cover;object-position:top;border-radius:20px}.two .film{border-radius:28px}
@@ -95,6 +96,8 @@ dialog button{position:absolute;right:0;top:-54px;height:44px;padding:0 18px;bor
 .dark li b{color:#b794ff}
 .dark .get a{background:linear-gradient(100deg,#7c35ee,#3565f0);color:#fff}
 .dark .get a:hover{background:#fff;color:#0d0b1c}
+
+.reel{justify-self:center;width:min(100%,340px)}.reel .film{border-radius:28px;box-shadow:0 0 0 1px #ffffff26,0 0 80px #7a3cff59}.reel .film::before{left:calc(100% - 50px);top:calc(100% - 50px)}.reel .film::after{left:calc(100% - 50px);top:calc(100% - 50px);border-left-color:#7c35ee}.dark .more{color:#b5b3cc;text-align:center}
 
 .law{background:#eef1f8;--navy:#1e3a8a}
 .law .lead{max-width:38em}
@@ -129,7 +132,7 @@ footer .in>:last-child{margin-left:auto}
  .stage{height:clamp(330px,88vw,540px)}
  .stage .ph{border-width:5px;border-radius:26px}.stage .ph img{border-radius:20px}
  .row>.ph{width:min(76%,290px)}.pair{grid-template-columns:minmax(0,1fr)}.pair>:first-child{order:2}.wide{margin-top:32px}
- .dark .ph{order:2}
+ .reel{order:2;width:min(80%,300px)}
  li{grid-template-columns:minmax(0,1fr);gap:2px}
  header{flex-wrap:wrap;gap:4px;padding-block:16px 4px}header b{width:100%}
  nav{margin-left:-10px}nav a{padding:10px;font-size:15px}
@@ -182,7 +185,8 @@ footer .in>:last-child{margin-left:auto}
  <p class="more"><a href="https://www.youtube.com/@modubookmark">유튜브에서 영상 더 보기</a></p>
 </div></section>
 <section class="app dark" id="melody"><div class="in row">
- <div class="ph"><img src="img/melody-home.webp" width="640" height="1250" alt="멜로디스냅 노래 찾기 화면"></div>
+ <div class="reel"><a class="film" href="https://www.youtube.com/shorts/o2FcV-SLWkY" data-v="o2FcV-SLWkY" data-tall aria-label="이 노래 뭐지? 멜로디스냅 30초 소개 영상 재생"><img src="img/video-melody-intro.webp" width="720" height="1280" loading="lazy" alt=""></a>
+  <p class="more">영상 목소리는 AI로 만들었습니다. <a href="https://www.youtube.com/@melodysnap-music">유튜브 채널</a></p></div>
  <div>
   <div class="name"><img src="img/melody-icon.webp" width="192" height="192" alt="">멜로디스냅</div>
   <h2>이 노래 뭐지?</h2>
@@ -198,23 +202,22 @@ footer .in>:last-child{margin-left:auto}
 <section class="app" id="stock"><div class="in row even">
  <div>
   <div class="name"><img src="img/sembot-icon.webp" width="192" height="192" alt="">셈봇 주식계산기</div>
-  <h2>사기 전에, 계산부터</h2>
-  <p class="lead">계산기 로봇 셈봇과 함께 더 사면 평단이 얼마가 되는지 미리 봅니다. 국내 주식과 미국 주식을 모두 계산할 수 있습니다.</p>
+  <h2>물렸죠?<br>또 사기 전에 잠깐</h2>
+  <p class="lead">한 주 더 사 봐야 평단은 겨우 297원 내려갈 수도 있어요. 몇 주면 되는지 먼저 보고 사세요. 가입 없이 무료입니다.</p>
   <ul>
-   <li><b>물타기</b><span>새 평단을 계산하고, 원하는 평단까지 몇 주가 필요한지 알려 줍니다.</span></li>
-   <li><b>수익률</b><span>수수료와 세금을 넣어 예상 수익을 미리 봅니다.</span></li>
-   <li><b>손익노트</b><span>날마다 번 금액과 잃은 금액을 적고 달력과 그래프로 봅니다.</span></li>
-   <li><b>내 종목 차트</b><span>내가 사고판 자리와 그날 손익을 차트에서 봅니다.</span></li>
-   <li><b>시장 히트맵</b><span>오른 종목과 내린 종목을 색으로 한눈에 봅니다.</span></li>
-   <li><b>주식 뉴스</b><span>등록한 종목의 소식을 모아 봅니다.</span></li>
+   <li><b>물렸을 때</b><span>평단 6만 원 만들려면 몇 주? 얼마? 사기 전에 답이 나와요</span></li>
+   <li><b>팔까 말까 할 때</b><span>수수료 떼고 세금 떼면 진짜 남는 돈은 얼마일까</span></li>
+   <li><b>월말에</b><span>이번 달 벌었나, 잃었나. 달력을 펼치면 바로 보여요</span></li>
+   <li><b>또 그 가격에 샀을 때</b><span>내가 산 자리, 판 자리가 차트에 찍혀 있어요</span></li>
   </ul>
-  <div class="get"><a href="https://play.google.com/store/apps/details?id=com.neovisioning.stockcalc">안드로이드 앱</a></div>
-  <p class="note">계산 결과는 참고용이며 실제 체결가, 세금, 수수료와 다를 수 있습니다.</p>
+  <div class="get"><a href="https://play.google.com/store/apps/details?id=com.neovisioning.stockcalc">무료로 깔아두기</a></div>
+  <p class="note">8만 원에 100주를 가진 사람이 5만 원에 1주 더 산 예시입니다. 계산 결과는 참고용이며 실제 체결가, 세금, 수수료와 다를 수 있습니다.</p>
  </div>
  <div>
+  <a class="film intro" href="https://www.youtube.com/watch?v=lA53V_c39Xo" data-v="lA53V_c39Xo" aria-label="셈봇 주식계산기 전체 기능 36초 소개 영상 재생"><img src="img/video-stock-intro.webp" width="960" height="540" loading="lazy" alt=""></a>
   <div class="two">
    <div class="ph"><img src="img/stock-chart.webp" width="640" height="1152" alt="셈봇 주식계산기 내 종목 차트 화면. 사고판 자리와 그날 손익을 보여 준다"></div>
-   <a class="film" href="https://www.youtube.com/shorts/GtGCqle1wI8" data-v="GtGCqle1wI8" data-tall aria-label="물 탔는데 평단이 왜 그대로야? 영상 재생"><img src="img/short-sembot.webp" width="480" height="853" loading="lazy" alt=""></a>
+   <div class="ph"><img src="img/stock-avg.webp" width="640" height="1152" loading="lazy" alt="셈봇 주식계산기 물타기 계산기 화면. 더 사면 평단이 얼마가 되는지 물컵 그림으로 보여 준다"></div>
   </div>
   <p class="more">영상 목소리는 AI로 만들었습니다. <a href="https://www.youtube.com/@stockcalc-kr">유튜브 채널</a></p>
  </div>
