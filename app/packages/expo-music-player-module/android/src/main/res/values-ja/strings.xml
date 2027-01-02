@@ -19,4 +19,6 @@
   <string name="music_player_recent">最近聴いた曲</string>
   <string name="music_player_added">最近追加した曲</string>
   <string name="music_player_forgotten">しばらく聴いていない曲</string>
+  <string name="music_player_video_close">閉じる</string>
+  <string name="music_player_video_error">この動画は再生できません</string>
 </resources>

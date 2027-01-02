@@ -11,12 +11,12 @@ import { plainFileName, songName, videoIdOf } from './songName';
 
 /**
  * 「내 음악」의 노래 목록. 폰에 있는 것과 다른 앱에서 받아 넣은 것을 같은 모양으로 모은다.
- * song = { id, uri, title, artist, album, art, artZoom, source: 'app' | 'phone', videoId, addedAt, size, playlist_ids, playlistPlace, plays, lastPlayed, copies, file }
+ * song = { id, uri, title, artist, album, art, artZoom, source: 'app' | 'phone', isVideo, videoId, addedAt, size, playlist_ids, playlistPlace, plays, lastPlayed, copies, file }
  * playlistPlace = { 재생목록 번호: 담은 순서 }, plays = 최근 한 달에 들은 횟수, lastPlayed = 마지막으로 들은 때
  * paths = copies 의 폴더와 파일 이름(음악만)
  * copies = 같은 노래라서 감춘 것까지 포함한 폰의 파일 주소들, file = 앱에 넣은 파일 정보(getSavedFiles)
  */
-let state = { ready: false, songs: [], playlists: [], permission: null };
+let state = { ready: false, songs: [], videos: [], playlists: [], permission: null, videoPermission: null };
 const listeners = new Set();
 const set = (next) => {
   state = { ...state, ...next };
@@ -37,6 +37,22 @@ export const askPhoneMusic = async () => {
   return answer;
 };
 
+const VIDEO = Platform.Version >= 33 ? PermissionsAndroid.PERMISSIONS.READ_MEDIA_VIDEO : PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE;
+const SOME_VIDEOS = 'android.permission.READ_MEDIA_VISUAL_USER_SELECTED'; // 안드로이드 14부터: 고른 것만 허용
+
+/** 폰의 영상을 볼 수 있는지. 'all' | 'some' | 'none' */
+const checkVideos = async () => {
+  if (await PermissionsAndroid.check(VIDEO)) return 'all';
+  return Platform.Version >= 34 && (await PermissionsAndroid.check(SOME_VIDEOS)) ? 'some' : 'none';
+};
+
+/** 폰의 영상을 봐도 되는지 묻는다. 안드로이드가 더 묻지 않게 되었으면 false */
+export const askPhoneVideos = async () => {
+  const answers = await PermissionsAndroid.requestMultiple(Platform.Version >= 34 ? [VIDEO, SOME_VIDEOS] : [VIDEO]);
+  await refreshLibrary();
+  return answers[VIDEO] !== PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN || answers[SOME_VIDEOS] === PermissionsAndroid.RESULTS.GRANTED;
+};
+
 // 노래가 아닌 소리와, 앨범이 아니라 폴더 이름일 뿐인 것
 const NOT_MUSIC = /(^|\/)(Recordings|Voice Recorder|Call|Samsung Messages|Ringtones|Notifications|Alarms)\/|^음성 (메시지|\d{6})/i;
 const unknown = (text) => !text || text === '<unknown>';
@@ -51,6 +67,7 @@ const fromApp = (file) => ({
   art: file.thumbnail,
   artZoom: 1,
   source: 'app',
+  isVideo: false,
   videoId: null,
   addedAt: file.addedAt,
   size: file.size,
@@ -74,6 +91,7 @@ const fromPhone = (m, knownNames) => {
     art: videoId ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg` : `content://media/external/audio/albumart/${m.albumId}`,
     artZoom: 1,
     source: 'phone',
+    isVideo: false,
     videoId,
     addedAt: m.addedAt,
     size: m.size,
@@ -104,9 +122,46 @@ const loadPhone = async (knownNames, appSongs) => {
   });
 };
 
+/** 폰의 영상 */
+const loadPhoneVideos = async (knownNames) => {
+  const found = await MediaStoreModule.getPhoneVideos();
+  const titleOf = (m) => plainFileName(m.fileName.replace(/\.[^.]+$/, ''));
+  // 이름에 영상 번호가 없는 파일도, 제목과 길이가 같은 파일에 번호가 있으면 같은 영상으로 보고 링크를 쓴다
+  const linked = new Map();
+  found.forEach((m) => {
+    const videoId = videoIdOf(m.fileName);
+    const title = titleOf(m).toLowerCase();
+    if (videoId && title) linked.set(title, [...(linked.get(title) || []), { videoId, duration: m.duration }]);
+  });
+  const linkOf = (m) => linked.get(titleOf(m).toLowerCase())?.find((v) => m.duration > 0 && Math.abs(v.duration - m.duration) < 2000)?.videoId || null;
+  return found.map((m) => {
+    const videoId = videoIdOf(m.fileName);
+    const name = knownNames.get(videoId) || knownNames.get(m.uri) || { title: titleOf(m) || m.fileName, artist: '' };
+    return {
+      id: m.uri,
+      uri: m.uri,
+      ...name,
+      album: '',
+      art: m.uri, // 영상의 한 장면이 그림이 된다
+      artZoom: 1,
+      source: 'phone',
+      isVideo: true,
+      videoId: videoId || linkOf(m),
+      addedAt: m.addedAt,
+      size: m.size,
+      duration: m.duration,
+      mime: m.mime,
+      fileName: m.fileName,
+      folder: m.folder.split('/').filter(Boolean).pop() || '',
+      copies: [m.uri],
+      file: null,
+    };
+  });
+};
+
 const load = async () => {
-  const [files, knownNames, permitted, playlists, inPlaylists, plays] = await Promise.all([
-    getSavedFiles(), getKnownNames(), PermissionsAndroid.check(PERMISSION), getPlaylists(), getAllPlaylistSongs(),
+  const [files, knownNames, permitted, videoPermission, playlists, inPlaylists, plays] = await Promise.all([
+    getSavedFiles(), getKnownNames(), PermissionsAndroid.check(PERMISSION), checkVideos(), getPlaylists(), getAllPlaylistSongs(),
     getPlays().catch((error) => {
       console.error('[musicLibrary] plays', error);
       return new Map();
@@ -119,14 +174,19 @@ const load = async () => {
     return [];
   });
   const songs = [...appSongs, ...phone].sort((a, b) => b.addedAt - a.addedAt);
-  songs.forEach((song) => {
+  let videos = [];
+  if (videoPermission !== 'none') videos = await loadPhoneVideos(knownNames).catch((error) => {
+    console.error('[musicLibrary] phone videos', error);
+    return [];
+  });
+  [...songs, ...videos].forEach((song) => {
     song.playlistPlace = inPlaylists.get(song.id) || {};
     song.playlist_ids = Object.keys(song.playlistPlace);
     const heard = plays.get(song.id);
     song.plays = heard?.count || 0;
     song.lastPlayed = heard?.last || 0;
   });
-  set({ ready: true, songs, playlists, permission: permitted });
+  set({ ready: true, songs, videos, playlists, permission: permitted, videoPermission });
   saveForCar(songs, playlists).catch((error) => console.error('[musicLibrary] car', error));
 };
 
@@ -168,7 +228,7 @@ export const refreshLibrary = () => {
   return loading;
 };
 
-export const findSong = (id) => state.songs.find((s) => s.id === id);
+export const findSong = (id) => state.songs.find((s) => s.id === id) || state.videos.find((s) => s.id === id);
 
 const plain = (name) => plainFileName((name || '').replace(/\.(mp3|m4a|mp4|aac|ogg|opus|flac|wav|webm)$/i, '')).toLowerCase();
 

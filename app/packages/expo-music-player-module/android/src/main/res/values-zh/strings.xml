@@ -19,4 +19,6 @@
   <string name="music_player_recent">最近听过的歌</string>
   <string name="music_player_added">最近添加的歌</string>
   <string name="music_player_forgotten">很久没听的歌</string>
+  <string name="music_player_video_close">关闭</string>
+  <string name="music_player_video_error">无法播放此视频</string>
 </resources>

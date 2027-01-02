@@ -12,7 +12,7 @@ import { C } from '../theme';
 import { useLanguage } from '../contexts/LanguageContext';
 import { usePick } from '../services/pick';
 import { translations } from '../locales/translations';
-import { askPhoneMusic, refreshLibrary, songsIn, useLibrary } from '../services/musicLibrary';
+import { askPhoneMusic, askPhoneVideos, refreshLibrary, songsIn, useLibrary } from '../services/musicLibrary';
 
 const SORTS = {
   newest: (a, b) => b.addedAt - a.addedAt,
@@ -47,12 +47,15 @@ export default function MyMusicScreen({ navigation }) {
   const { width } = useWindowDimensions();
   const { currentLanguage } = useLanguage();
   const t = translations[currentLanguage] || translations.ko;
-  const { ready, songs, playlists, permission: hasPhone } = useLibrary();
+  const { ready, songs, videos, playlists, permission, videoPermission } = useLibrary();
   const [tab, setTab] = useState('tabSongs');
   const [source, setSource] = useState('all');
   const [sort, setSort] = useState('newest');
   const [query, setQuery] = useState(null); // null = 찾기 닫힘
   const [choosing, setChoosing] = useState(false);
+  const isVideos = tab === 'video';
+  const hasPhone = isVideos ? videoPermission !== 'none' : permission; // 폰의 것도 나오는지
+  const list = isVideos ? videos : songs;
 
   // 다른 화면이나 다른 앱에서 노래가 늘거나 지워졌을 수 있다
   useFocusEffect(useCallback(() => {
@@ -61,25 +64,29 @@ export default function MyMusicScreen({ navigation }) {
     return () => sub.remove();
   }, []));
 
-  const tabs = ['tabSongs', 'albums', 'artists', 'playlists'];
+  const tabs = ['tabSongs', 'albums', 'artists', 'playlists', 'video'];
 
   const words = (query || '').trim().toLowerCase();
-  const shown = useMemo(() => songs
-    .filter((s) => !hasPhone || !SOURCES[source] || s.source === SOURCES[source])
+  const shown = useMemo(() => list
+    .filter((s) => isVideos || !hasPhone || !SOURCES[source] || s.source === SOURCES[source])
     .filter((s) => !words || `${s.title} ${s.artist} ${s.album}`.toLowerCase().includes(words))
-    .sort(SORTS[sort]), [hasPhone, songs, source, sort, words]);
+    .sort(SORTS[sort]), [isVideos, hasPhone, list, source, sort, words]);
   const pick = usePick(shown);
   const groups = useMemo(() => {
     if (tab === 'albums') return groupBy(songs.filter((s) => s.album), 'album');
     if (tab === 'artists') return groupBy(songs, 'artist');
-    if (tab === 'playlists') return playlists.map((p) => ({ id: p.playlist_id, name: p.playlist_name, songs: songsIn(p.playlist_id, songs) }));
+    if (tab === 'playlists') {
+      const all = [...songs, ...videos];
+      return playlists.map((p) => ({ id: p.playlist_id, name: p.playlist_name, songs: songsIn(p.playlist_id, all) }));
+    }
     return [];
-  }, [tab, songs, playlists]);
+  }, [tab, songs, videos, playlists]);
   const shownGroups = words ? groups.filter((g) => g.name.toLowerCase().includes(words)) : groups;
 
   const allowPhone = async () => {
     try {
-      if ((await askPhoneMusic()) === 'never_ask_again') Linking.openSettings();
+      const canAsk = isVideos ? await askPhoneVideos() : (await askPhoneMusic()) !== 'never_ask_again';
+      if (!canAsk) Linking.openSettings();
     } catch (error) {
       console.error('[MyMusic] permission', error);
     }
@@ -87,12 +94,15 @@ export default function MyMusicScreen({ navigation }) {
 
   const openGroup = (group) => navigation.navigate('SongGroup', { kind: tab, id: group.id, name: group.name });
 
-  const phoneCard = ready && hasPhone === false ? (
-    <View style={[styles.card, !songs.length && styles.bigCard]}>
-      {songs.length ? null : <View style={styles.cardIcon}><Ionicons name="headset-outline" size={40} color={C.accent} /></View>}
-      <Text style={[styles.cardTitle, !songs.length && styles.bigTitle]}>{t.phoneMusicTitle}</Text>
-      <Text style={[styles.cardHint, !songs.length && styles.bigHint]}>{t.phoneMusicHint}</Text>
-      <PillButton small primary icon="phone-portrait-outline" title={t.phoneMusicButton} onPress={allowPhone} />
+  const card = !isVideos ? { title: t.phoneMusicTitle, hint: t.phoneMusicHint, button: t.phoneMusicButton }
+    : hasPhone ? { title: t.phoneVideoSome, hint: t.phoneVideoSomeHint, button: t.phoneVideoMore }
+      : { title: t.phoneVideoTitle, hint: t.phoneVideoHint, button: t.phoneVideoButton };
+  const phoneCard = ready && (isVideos ? videoPermission !== 'all' : permission === false) ? (
+    <View style={[styles.card, !list.length && styles.bigCard]}>
+      {list.length ? null : <View style={styles.cardIcon}><Ionicons name={isVideos ? 'videocam-outline' : 'headset-outline'} size={40} color={C.accent} /></View>}
+      <Text style={[styles.cardTitle, !list.length && styles.bigTitle]}>{card.title}</Text>
+      <Text style={[styles.cardHint, !list.length && styles.bigHint]}>{card.hint}</Text>
+      <PillButton small primary icon="phone-portrait-outline" title={card.button} onPress={allowPhone} />
     </View>
   ) : null;
 
@@ -130,22 +140,23 @@ export default function MyMusicScreen({ navigation }) {
         ))}
       </ScrollView>
 
-      {tab === 'tabSongs' ? (
+      {tab === 'tabSongs' || isVideos ? (
         <SongList
+          key={tab}
           songs={shown}
           t={t}
           ads
-          showSource={hasPhone}
+          showSource={!isVideos && hasPhone}
           pick={pick}
-          empty={phoneCard && !words ? null : nothing(t.noSongs)}
+          empty={phoneCard && !words ? null : nothing(isVideos ? t.noVideos : t.noSongs)}
           header={(
             <>
               {words ? null : phoneCard}
               <PlayButtons songs={shown} t={t} />
-              {shown.length || source !== 'all' ? (
+              {shown.length || (!isVideos && source !== 'all') ? (
                 <TouchableOpacity style={styles.sort} onPress={() => setChoosing(true)} accessibilityRole="button">
-                  <Text style={styles.count}>{t.songCount.replace('{n}', shown.length)}</Text>
-                  <Text style={styles.sortText}>{[hasPhone && t[source], t[sort]].filter(Boolean).join(' · ')}</Text>
+                  <Text style={styles.count}>{(isVideos ? t.videoCount : t.songCount).replace('{n}', shown.length)}</Text>
+                  <Text style={styles.sortText}>{[!isVideos && hasPhone && t[source], t[sort]].filter(Boolean).join(' · ')}</Text>
                   <Ionicons name="chevron-down" size={15} color={C.sub} />
                 </TouchableOpacity>
               ) : null}
@@ -203,7 +214,7 @@ export default function MyMusicScreen({ navigation }) {
       )}
 
       <BottomSheet visible={choosing} onClose={() => setChoosing(false)} closeLabel={t.close}>
-        {hasPhone ? (
+        {!isVideos && hasPhone ? (
           <View style={styles.sources}>
             {Object.keys(SOURCES).map((name) => (
               <TouchableOpacity key={name} style={[styles.tab, styles.sourceTab, source === name && styles.tabOn]} onPress={() => { setSource(name); setChoosing(false); }} accessibilityRole="button" accessibilityState={{ selected: source === name }}>

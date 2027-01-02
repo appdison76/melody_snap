@@ -19,4 +19,6 @@
   <string name="music_player_recent">최근에 들은 노래</string>
   <string name="music_player_added">최근에 넣은 노래</string>
   <string name="music_player_forgotten">오래 안 들은 노래</string>
+  <string name="music_player_video_close">닫기</string>
+  <string name="music_player_video_error">이 영상은 틀 수 없어요</string>
 </resources>

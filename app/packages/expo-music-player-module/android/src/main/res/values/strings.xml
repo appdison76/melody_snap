@@ -19,4 +19,6 @@
   <string name="music_player_recent">Recently played</string>
   <string name="music_player_added">Recently added</string>
   <string name="music_player_forgotten">Not played lately</string>
+  <string name="music_player_video_close">Close</string>
+  <string name="music_player_video_error">This video can’t be played</string>
 </resources>

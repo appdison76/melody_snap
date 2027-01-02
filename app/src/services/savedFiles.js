@@ -73,5 +73,11 @@ export const sendFile = async (file, title) => {
   await MediaStoreModule.shareContentUri(await MediaStoreModule.getContentUri(file.fileUri, name), TYPES[type], name);
 };
 
+/** 폰에 있는 영상을 다른 앱으로 보낸다 */
+export const sharePhoneFile = (uri, mime, fileName) => {
+  noteUse('share');
+  return MediaStoreModule.shareContentUri(uri, mime, fileName);
+};
+
 /** 폰의 음악 폴더에 넣는다. 다른 음악 앱에서도 제목과 가수가 보이도록 이름을 함께 넘긴다 */
 export const saveFileToDevice = async (file) => MediaStoreModule.saveToMediaStore(file.fileUri, file.fileName, false, null, file.song.title, file.song.artist);
